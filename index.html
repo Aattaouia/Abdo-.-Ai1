@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0e17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="tarik.ai">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>tarik.ai — استوديو إنتاج الفيديو بالذكاء الاصطناعي</title>
+<style>
+:root{
+  --bg:#0b0e17; --panel:rgba(18,24,48,.82); --panel2:#171e3a;
+  --line:#26305a; --txt:#eef1ff; --muted:#9aa5c7;
+  --gold:#f5b942; --gold2:#ff8a3d; --violet:#7c5cff; --cyan:#38e1ff;
+  --green:#3ddc97; --red:#ff5d73; --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Segoe UI',Tahoma,'Noto Kufi Arabic','Noto Sans Arabic',Arial,sans-serif;
+  background:
+    radial-gradient(1100px 550px at 85% -10%, rgba(124,92,255,.22), transparent 60%),
+    radial-gradient(900px 500px at 5% 110%, rgba(245,185,66,.12), transparent 55%),
+    var(--bg);
+  color:var(--txt); min-height:100vh;
+}
+h1,h2,h3,h4{margin:0}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:.85rem}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#2a335e;border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ===== Topbar ===== */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:12px 20px;
+  background:rgba(11,14,23,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;color:#1a1205;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  box-shadow:0 6px 22px rgba(245,185,66,.35);
+}
+.brand-txt h1{font-size:1.25rem;font-weight:800;letter-spacing:.3px}
+.brand-txt p{margin:2px 0 0;font-size:.78rem;color:var(--muted)}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== Buttons ===== */
+.btn{
+  border:1px solid var(--line);background:var(--panel2);color:var(--txt);
+  padding:9px 14px;border-radius:12px;font-size:.88rem;font-weight:600;
+  transition:.2s;display:inline-flex;align-items:center;gap:6px;
+}
+.btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.btn.sm{padding:7px 11px;font-size:.82rem}
+.btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1205;border:none;box-shadow:0 6px 20px rgba(245,185,66,.3)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.gold{background:linear-gradient(135deg,var(--violet),#4a2fd6);border:none}
+.btn.ghost{background:rgba(23,30,58,.6)}
+.btn.big{width:100%;justify-content:center;padding:14px;font-size:1.05rem;margin-top:6px}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.badge{background:var(--gold);color:#1a1205;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:800}
+.file-btn{cursor:pointer}
+
+/* ===== Layout ===== */
+.layout{
+  display:grid;grid-template-columns:330px 1fr 330px;gap:18px;
+  padding:18px;max-width:1600px;margin:0 auto;align-items:start;
+}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;backdrop-filter:blur(10px);
+}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.panel-head h2{font-size:1.02rem}
+.live-dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ===== Forms ===== */
+.fld{display:block;margin-bottom:12px}
+.fld>span{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px;color:#cfd6f2}
+.fld textarea,.fld input[type=text],.fld input[type=url],.fld input[type=number],.fld select{
+  width:100%;background:#0d1226;border:1px solid var(--line);color:var(--txt);
+  border-radius:12px;padding:10px 12px;font-size:.9rem;outline:none;transition:.2s;
+}
+.fld textarea:focus,.fld input:focus,.fld select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,185,66,.15)}
+.fld input[type=range]{width:100%;accent-color:var(--gold)}
+.row-between{display:flex;align-items:center;justify-content:space-between}
+.seg{display:flex;background:#0d1226;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:none;background:transparent;color:var(--muted);padding:8px;border-radius:9px;font-weight:700;font-size:.85rem;transition:.2s}
+.seg button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1205}
+.switch{position:relative;display:inline-block;width:48px;height:26px;flex-shrink:0}
+.switch input{display:none}
+.switch i{position:absolute;inset:0;background:#2a335e;border-radius:999px;transition:.25s}
+.switch i::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.25s}
+.switch input:checked + i{background:linear-gradient(135deg,var(--gold),var(--gold2))}
+.switch input:checked + i::after{transform:translateX(-22px)}
+.fw-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fw-card{border:1px solid var(--line);background:#0d1226;border-radius:12px;padding:10px;cursor:pointer;transition:.2s;color:var(--txt);text-align:start}
+.fw-card:hover{border-color:var(--violet)}
+.fw-card.on{border-color:var(--gold);background:rgba(245,185,66,.08);box-shadow:0 0 0 3px rgba(245,185,66,.12)}
+.fw-card b{display:block;font-size:.85rem}
+.fw-card small{color:var(--muted);font-size:.72rem}
+.titles{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.title-item{background:#0d1226;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.83rem;cursor:pointer;transition:.2s;text-align:start;color:var(--txt)}
+.title-item:hover{border-color:var(--gold);background:rgba(245,185,66,.07)}
+.hint{color:var(--muted);font-size:.78rem;line-height:1.7;margin:8px 0 0}
+/* ===== Stage ===== */
+.stage{display:flex;flex-direction:column;gap:16px;min-width:0}
+.preview-card,.editor-card,.foley-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;backdrop-filter:blur(10px)}
+.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.preview-head span:first-child{font-weight:800}
+.canvas-wrap{display:flex;justify-content:center;background:#05070f;border:1px solid var(--line);border-radius:14px;padding:10px;overflow:hidden}
+#preview{max-width:100%;height:auto;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.transport{display:flex;align-items:center;gap:10px;margin-top:12px}
+.transport button{background:var(--panel2);border:1px solid var(--line);color:var(--txt);width:40px;height:40px;border-radius:12px;font-size:1rem;transition:.2s;flex-shrink:0}
+.transport button:hover{border-color:var(--gold)}
+.play-btn{background:linear-gradient(135deg,var(--gold),var(--gold2))!important;color:#1a1205!important;border:none!important;font-size:1.15rem!important}
+.progress{flex:1;height:10px;background:#0d1226;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px;transition:width .1s linear}
+#timeLabel{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted);min-width:110px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.3rem;color:var(--gold)}
+.stat span{font-size:.78rem;color:var(--muted)}
+.editor-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.editor-head h3,.foley-card h3{font-size:1rem}
+#sceneList{display:flex;flex-direction:column;gap:10px;max-height:520px;overflow:auto;padding-inline-end:4px}
+.scene-card{background:#0d1226;border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;transition:.2s}
+.scene-card:hover{border-color:#3a4678}
+.scene-card.active{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,185,66,.12)}
+.sc-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sc-num{background:linear-gradient(135deg,var(--violet),#4a2fd6);color:#fff;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:.8rem;font-weight:800;flex-shrink:0}
+.sc-type-badge{background:rgba(56,225,255,.12);color:var(--cyan);border:1px solid rgba(56,225,255,.3);border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700}
+.sc-dur{color:var(--muted);font-size:.78rem}
+.sc-actions{margin-inline-start:auto;display:flex;gap:4px}
+.sc-actions button{background:var(--panel2);border:1px solid var(--line);color:var(--txt);width:28px;height:28px;border-radius:8px;font-size:.75rem}
+.sc-actions button:hover{border-color:var(--red)}
+.scene-card textarea{width:100%;background:#0a0f22;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font-size:.88rem;resize:vertical;min-height:44px}
+.sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.sc-grid label{font-size:.72rem;color:var(--muted);display:block}
+.sc-grid select,.sc-grid input{width:100%;background:#0a0f22;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:6px 8px;font-size:.8rem;margin-top:3px}
+.f-highlight{width:100%;margin-top:8px;background:#0a0f22;border:1px solid var(--line);color:var(--gold);border-radius:8px;padding:6px 8px;font-size:.8rem}
+.foley-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.foley-row select{background:#0d1226;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 12px}
+.foley-row input[type=range]{accent-color:var(--gold);width:140px}
+
+/* ===== Agents ===== */
+.agent{display:flex;align-items:center;gap:10px;background:#0d1226;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;transition:.3s}
+.agent .ag-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;background:var(--panel2);border:1px solid var(--line);flex-shrink:0}
+.agent .ag-info{flex:1;min-width:0}
+.ag-name{font-weight:800;font-size:.9rem}
+.ag-role{font-size:.72rem;color:var(--muted)}
+.ag-status{font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px;background:#1b2347;color:var(--muted);flex-shrink:0}
+.agent.working{border-color:var(--gold);box-shadow:0 0 18px rgba(245,185,66,.18)}
+.agent.working .ag-status{background:rgba(245,185,66,.15);color:var(--gold)}
+.agent.working .ag-icon{animation:bounce 1s infinite}
+.agent.done{border-color:rgba(61,220,151,.5)}
+.agent.done .ag-status{background:rgba(61,220,151,.15);color:var(--green)}
+.agent.error{border-color:var(--red)}
+.agent.error .ag-status{background:rgba(255,93,115,.15);color:var(--red)}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.overall{margin:14px 0 10px}
+.overall-bar{height:10px;background:#0d1226;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+#overallFill{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .5s}
+#overallTxt{font-size:.8rem;color:var(--muted);display:block;margin-top:6px;text-align:center}
+.log{background:#070a16;border:1px solid var(--line);border-radius:12px;padding:10px;height:220px;overflow:auto;font-size:.8rem;line-height:1.9}
+.log .lt{color:var(--muted);font-size:.68rem;margin-inline-end:6px}
+.log .ok{color:var(--green)} .log .warn{color:var(--gold)} .log .err{color:var(--red)}
+
+/* ===== Modals ===== */
+.modal{position:fixed;inset:0;background:rgba(4,6,12,.72);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:100;padding:16px}
+.modal-box{background:var(--panel2);border:1px solid var(--line);border-radius:20px;width:min(760px,96vw);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:1.05rem}
+.x{background:var(--panel);border:1px solid var(--line);color:var(--txt);width:34px;height:34px;border-radius:10px;font-size:1rem}
+.x:hover{border-color:var(--red);color:var(--red)}
+.modal-body{padding:18px 20px;overflow:auto}
+.key-row{display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;margin-bottom:10px}
+.key-row label{font-size:.85rem;font-weight:700}
+.key-row input{background:#0d1226;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 12px;font-size:.85rem;direction:ltr;text-align:left}
+.key-dot{width:10px;height:10px;border-radius:50%;background:#3a4678}
+.key-dot.on{background:var(--green);box-shadow:0 0 8px var(--green)}
+.styles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.style-chip{display:flex;align-items:center;gap:8px;background:#0d1226;border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;font-size:.8rem;transition:.2s;color:var(--txt);text-align:start}
+.style-chip:hover{border-color:var(--gold);transform:translateY(-1px)}
+.style-chip .sw{width:26px;height:26px;border-radius:8px;flex-shrink:0}
+.style-cat{margin-bottom:18px}
+.style-cat h4{margin:0 0 8px;color:var(--gold);font-size:.95rem}
+.proj-item{display:flex;align-items:center;gap:10px;background:#0d1226;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.proj-item .pi-info{flex:1;min-width:0}
+.proj-item b{display:block;font-size:.9rem}
+.proj-item small{color:var(--muted)}
+.pub-field{margin-bottom:14px}
+.pub-field label{display:block;font-size:.82rem;font-weight:800;margin-bottom:6px;color:#cfd6f2}
+.pub-field textarea,.pub-field input{width:100%;background:#0d1226;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px;font-size:.85rem;line-height:1.8}
+.pub-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#thumbCanvas{width:100%;border-radius:14px;border:1px solid var(--line)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1b2347;border:1px solid var(--gold);color:var(--txt);padding:12px 22px;border-radius:14px;font-weight:700;z-index:200;box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+
+@media (max-width:1200px){ .layout{grid-template-columns:300px 1fr} .agents-panel{grid-column:1/-1} }
+@media (max-width:820px){ .layout{grid-template-columns:1fr} .stats{grid-template-columns:repeat(2,1fr)} .sc-grid{grid-template-columns:repeat(2,1fr)} .brand-txt p{display:none} .key-row{grid-template-columns:1fr} }
+
+.install-button{background:linear-gradient(135deg,#f5b942,#ff8a3d);color:#171122!important;font-weight:900;border:0!important;padding:12px 17px!important;min-height:48px;box-shadow:0 4px 18px rgba(245,185,66,.25)}
+.install-guide{line-height:1.9;color:var(--txt)} .install-guide p{margin:9px 0}.install-guide strong{color:var(--gold)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" style="font-weight:900">T</div>
+    <div class="brand-txt">
+      <h1>tarik.ai</h1>
+      <p data-i18n="brandSub">منصة إنتاج الفيديو بالذكاء الاصطناعي — ٦ وكلاء تنفيذيون</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn install-button" id="btnInstall" data-i18n="install">📲 تثبيت على الهاتف</button>
+    <button class="btn ghost sm" id="btnProjects" data-i18n="projects">📁 المشاريع</button>
+    <button class="btn ghost sm" id="btnKeys" data-i18n="keys">🔑 مركز المفاتيح</button>
+    <button class="btn ghost sm" id="btnSave" data-i18n="save">💾 حفظ المشروع</button>
+    <button class="btn ghost sm" id="btnSrt" data-i18n="srt">📝 تصدير SRT</button>
+    <button class="btn ghost sm" id="btnExport" data-i18n="expJson">📤 تصدير JSON</button>
+    <label class="btn ghost sm file-btn"><span data-i18n="impJson">📥 استيراد JSON</span><input type="file" id="fileImport" accept=".json,application/json" hidden></label>
+    <button class="btn ghost sm" id="btnExportVideo" data-i18n="exportVideo">🎥 تصدير فيديو</button>
+    <button class="btn ghost sm" id="langBtn">🌐 English</button>
+    <button class="btn gold sm" id="btnStyles"><span data-i18n="stylesLib">🎨 مكتبة الأنماط</span> <span class="badge">99+</span></button>
+  </div>
+</header>
+<main class="layout">
+
+  <!-- ===== لوحة الإعدادات ===== -->
+  <aside class="panel setup-panel">
+    <div class="panel-head"><h2 data-i18n="setupTitle">⚙️ إعدادات الإنتاج</h2><span class="live-dot"></span></div>
+
+    <label class="fld"><span data-i18n="idea">💡 فكرة الفيديو</span>
+      <textarea id="ideaInput" rows="3" data-i18n-ph="ideaPh" placeholder="اكتب فكرتك هنا... مثال: كيف تتعلم البرمجة من الصفر"></textarea>
+    </label>
+    <button id="btnTitles" data-i18n="suggestTitles" class="btn ghost" style="width:100%;justify-content:center">🔍 اقتراح ١٠ عناوين جذابة</button>
+    <div id="titlesBox" class="titles"></div>
+
+    <label class="fld"><span data-i18n="category">🏷️ التصنيف</span><select id="catSelect"></select></label>
+    <label class="fld"><span data-i18n="style">🎨 النمط البصري</span><select id="styleSelect"></select></label>
+    <label class="fld"><span data-i18n="ytRef">🔗 مرجع يوتيوب (اختياري)</span><input id="ytRef" type="url" placeholder="https://youtube.com/..."></label>
+
+    <div class="fld"><span data-i18n="framework">📖 إطار السرد</span><div id="frameworks" class="fw-grid"></div></div>
+
+    <div class="fld"><span data-i18n="ratio">📐 نسبة العرض</span>
+      <div class="seg" id="ratioSeg">
+        <button data-r="16:9" class="on" data-i18n="r169">16:9 أفقي</button><button data-r="9:16" data-i18n="r916">9:16 عمودي</button><button data-r="1:1" data-i18n="r11">1:1 مربع</button>
+      </div>
+    </div>
+
+    <label class="fld"><span><span data-i18n="duration">⏱️ المدة</span>: <b id="durVal">5 دقائق</b></span>
+      <input id="durRange" type="range" min="1" max="30" value="5">
+    </label>
+
+    <div class="fld row-between"><span style="font-size:.85rem;font-weight:700;color:#cfd6f2" data-i18n="multiVoice">🎙️ حوار متعدد الأصوات</span>
+      <label class="switch"><input type="checkbox" id="multiVoice" checked><i></i></label>
+    </div>
+
+    <div class="fld"><span data-i18n="mode">🎬 وضع التشغيل</span>
+      <div class="seg" id="modeSeg"><button data-m="auto" class="on" data-i18n="auto">تلقائي</button><button data-m="director" data-i18n="director">وضع المخرج</button></div>
+    </div>
+
+    <button id="btnRun" class="btn primary big" data-i18n="run">🚀 تشغيل الإنتاج الكامل</button>
+    <p class="hint" data-i18n="setupHint">سيعمل الوكلاء الستة بالتسلسل: التخطيط ← الكتابة ← الصوت ← المشاهد ← التدقيق ← النشر. يعمل التطبيق بالكامل دون إنترنت، ويستخدم مفاتيح Gemini عند توفرها.</p>
+  </aside>
+
+  <!-- ===== منطقة المعاينة ===== -->
+  <section class="stage">
+    <div class="preview-card">
+      <div class="preview-head">
+        <span id="sceneLabel">🎬 المعاينة الحية</span>
+        <span id="styleBadge" class="badge">—</span>
+      </div>
+      <div class="canvas-wrap"><canvas id="preview" width="960" height="540"></canvas></div>
+      <div class="transport">
+        <button id="btnPrev" data-i18n-title="prevScene" title="المشهد السابق">⏮</button>
+        <button id="btnPlay" class="play-btn" data-i18n-title="playPause" title="تشغيل / إيقاف">▶</button>
+        <button id="btnNext" data-i18n-title="nextScene" title="المشهد التالي">⏭</button>
+        <div class="progress"><div id="progressFill"></div></div>
+        <span id="timeLabel">00:00 / 00:00</span>
+        <button id="btnLoop" data-i18n-title="loopT" title="تكرار">🔁</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="statScenes">0</b><span data-i18n="statScenes">مشهد</span></div>
+      <div class="stat"><b id="statDur">0:00</b><span data-i18n="statDur">المدة الكلية</span></div>
+      <div class="stat"><b id="statWords">0</b><span data-i18n="statWords">كلمة</span></div>
+      <div class="stat"><b id="statStyle">—</b><span data-i18n="statStyle">النمط البصري</span></div>
+    </div>
+
+    <div class="editor-card">
+      <div class="editor-head">
+        <h3 data-i18n="editorTitle">🎬 محرر المشاهد</h3>
+        <div class="row-between" style="gap:8px"><button id="btnGenImages" data-i18n="genImages" class="btn ghost sm">🖼 توليد صور</button><button id="btnAddScene" data-i18n="addScene" class="btn primary sm">＋ إضافة مشهد</button></div>
+      </div>
+      <div id="sceneList"></div>
+    </div>
+
+    <div class="foley-card">
+      <h3 data-i18n="foleyTitle">🔊 مكتبة المؤثرات الصوتية — توليد مباشر</h3>
+      <div class="foley-row">
+        <select id="foleySelect"></select>
+        <button id="btnFoley" data-i18n="foleyPlay" class="btn primary">▶ تشغيل</button>
+        <input type="range" id="foleyVol" min="0" max="100" value="50" title="مستوى الصوت">
+        <span class="muted" data-i18n="foleyHint">تُصنع الأصوات لحظيًا عبر Web Audio — بلا ملفات خارجية</span>
+      </div>
+    </div>
+  </section>
+  <!-- ===== غرفة الوكلاء ===== -->
+  <aside class="panel agents-panel">
+    <div class="panel-head"><h2 data-i18n="agentsTitle">🤖 غرفة الوكلاء التنفيذيين</h2><span class="live-dot"></span></div>
+    <div id="agentList"></div>
+    <div class="overall">
+      <div class="overall-bar"><div id="overallFill"></div></div>
+      <span id="overallTxt" data-i18n="ready">جاهز للتشغيل</span>
+    </div>
+    <button id="btnContinue" class="btn primary big hidden" data-i18n="continueBtn">⏭ متابعة — الخطوة التالية (وضع المخرج)</button>
+    <div class="log" id="logBox"></div>
+  </aside>
+</main>
+
+<div class="modal hidden" id="modalInstall" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+  <div class="modal-box"><div class="modal-head"><h3 id="installTitle" data-i18n="installTitle">📲 تثبيت tarik.ai على الهاتف</h3><button class="x" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body install-guide">
+      <p data-i18n="installAndroid"><strong>Android:</strong> افتح الصفحة في Chrome، ثم اضغط ⋮ واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
+      <p data-i18n="installIos"><strong>iPhone:</strong> افتح الصفحة في Safari، اضغط زر المشاركة ⬆️، ثم اختر «إضافة إلى الشاشة الرئيسية».</p>
+      <p data-i18n="installOpen">إذا كنت داخل معاينة مدمجة، افتح الصفحة في المتصفح أولًا. يتطلب التثبيت رابط HTTPS يدعم التثبيت.</p>
+      <p data-i18n="installKeys">المفاتيح محفوظة على هذا الجهاز فقط. قد يطلب التطبيق إعادة إدخالها بعد التثبيت، خاصة على iPhone، أو عند تغيير المتصفح.</p>
+    </div></div>
+</div>
+
+<!-- ===== نافذة المفاتيح ===== -->
+<div class="modal hidden" id="modalKeys">
+  <div class="modal-box">
+    <div class="modal-head"><h3 data-i18n="keysTitle">🔑 مركز مفاتيح API</h3><button class="x" data-close>✕</button></div>
+    <div class="modal-body">
+      <p class="muted" data-i18n="keysDesc">أضف مفاتيحك لتعزيز التوليد. التطبيق يعمل بالكامل دون إنترنت، وعند توفر مفتاح Gemini سيُستخدم تلقائيًا مع تدوير ذكي بين المفاتيح الأربعة عند تجاوز الحصة.</p>
+      <div class="key-row"><label>Gemini #1</label><input type="password" id="gk0" placeholder="AIza..."><span class="key-dot" id="gd0"></span></div>
+      <div class="key-row"><label>Gemini #2</label><input type="password" id="gk1" placeholder="AIza..."><span class="key-dot" id="gd1"></span></div>
+      <div class="key-row"><label>Gemini #3</label><input type="password" id="gk2" placeholder="AIza..."><span class="key-dot" id="gd2"></span></div>
+      <div class="key-row"><label>Gemini #4</label><input type="password" id="gk3" placeholder="AIza..."><span class="key-dot" id="gd3"></span></div>
+      <div class="key-row"><label>Groq</label><input type="password" id="keyGroq" placeholder="gsk_..."><span class="key-dot" id="gdGroq"></span></div>
+      <div class="key-row"><label>HuggingFace FLUX</label><input type="password" id="keyHf" placeholder="hf_..."><span class="key-dot" id="gdHf"></span></div>
+      <div class="key-row"><label>Pixabay</label><input type="password" id="keyPix" placeholder="مفتاح Pixabay"><span class="key-dot" id="gdPix"></span></div>
+      <div class="key-row"><label>OpenRouter</label><input type="password" id="keyOr" placeholder="sk-or-..."><span class="key-dot" id="gdOr"></span></div>
+      <div class="key-row"><label>Pollinations</label><input type="password" id="keyPollinations" placeholder="API key"><span class="key-dot" id="gdPollinations"></span></div><p class="muted" data-i18n="pollHint">مفتاح Pollinations مطلوب لتوليد الصور من enter.pollinations.ai وقد تُطبق رسوم. يُحفظ المفتاح محليًا في المتصفح.</p><p class="muted" id="keyStatus">المفتاح النشط حاليًا: لا يوجد</p>
+      <button class="btn primary" id="btnSaveKeys" data-i18n="saveKeys" style="width:100%;justify-content:center">💾 حفظ المفاتيح</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== نافذة الأنماط ===== -->
+<div class="modal hidden" id="modalStyles">
+  <div class="modal-box">
+    <div class="modal-head"><h3 data-i18n="stylesTitle">🎨 مكتبة الأنماط البصرية — 105 أنماط</h3><button class="x" data-close>✕</button></div>
+    <div class="modal-body">
+      <input type="text" id="styleSearch" data-i18n-ph="styleSearchPh" placeholder="🔍 ابحث عن نمط..." style="width:100%;background:#0d1226;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 12px;margin-bottom:16px">
+      <div id="stylesBox"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== نافذة المشاريع ===== -->
+<div class="modal hidden" id="modalProjects">
+  <div class="modal-box">
+    <div class="modal-head"><h3 data-i18n="projectsTitle">📁 مكتبة المشاريع</h3><button class="x" data-close>✕</button></div>
+    <div class="modal-body"><div id="projectsBox"></div></div>
+  </div>
+</div>
+
+<!-- ===== نافذة حزمة النشر ===== -->
+<div class="modal hidden" id="modalPublish">
+  <div class="modal-box">
+    <div class="modal-head"><h3 data-i18n="publishTitle">📦 حزمة النشر ليوتيوب</h3><button class="x" data-close>✕</button></div>
+    <div class="modal-body">
+      <div class="pub-field">
+        <div class="pub-head"><label data-i18n="thumbLabel">🖼️ الصورة المصغرة (1280×720)</label><button class="btn sm" id="btnThumb" data-i18n="downloadPng">⬇️ تنزيل PNG</button></div>
+        <canvas id="thumbCanvas" width="1280" height="720"></canvas>
+      </div>
+      <div class="pub-field">
+        <div class="pub-head"><label data-i18n="pubTitleL">📌 العنوان المقترح</label><button class="btn sm" data-copy="pubTitle" data-i18n="copy">📋 نسخ</button></div>
+        <input type="text" id="pubTitle" readonly>
+      </div>
+      <div class="pub-field">
+        <div class="pub-head"><label data-i18n="pubDescL">📝 الوصف</label><button class="btn sm" data-copy="pubDesc" data-i18n="copy">📋 نسخ</button></div>
+        <textarea id="pubDesc" rows="7" readonly></textarea>
+      </div>
+      <div class="pub-field">
+        <div class="pub-head"><label data-i18n="pubKeysL">🔑 الكلمات المفتاحية</label><button class="btn sm" data-copy="pubKeys" data-i18n="copy">📋 نسخ</button></div>
+        <textarea id="pubKeys" rows="3" readonly></textarea>
+      </div>
+      <div class="pub-field">
+        <div class="pub-head"><label data-i18n="pubChaptersL">⏱️ الفصول (Chapters)</label><button class="btn sm" data-copy="pubChapters" data-i18n="copy">📋 نسخ</button></div>
+        <textarea id="pubChapters" rows="6" readonly></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script>
+'use strict';
+/* ================= أدوات مساعدة ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const pad = n => String(n).padStart(2,'0');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function fmtTime(sec){ sec = Math.max(0, Math.floor(sec)); return pad(Math.floor(sec/60)) + ':' + pad(sec%60); }
+function fmtSRT(sec){ const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=Math.floor(sec%60), ms=Math.floor((sec%1)*1000); return pad(h)+':'+pad(m)+':'+pad(s)+','+String(ms).padStart(3,'0'); }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+function download(name, content, type){
+  const blob = new Blob([content], {type: type||'text/plain;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+}
+async function copyText(txt){
+  try{ await navigator.clipboard.writeText(txt); }
+  catch(e){
+    const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); }catch(_){} ta.remove();
+  }
+  toast(t('copied'));
+}
+/* تخزين آمن (يعمل حتى داخل iframe مقيد) */
+const store = {
+  m:{},
+  get(k){ if(Object.prototype.hasOwnProperty.call(this.m,k)) return this.m[k]; try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); delete this.m[k]; return true; }catch(e){ this.m[k]=v; if(e && (e.name==='QuotaExceededError'||e.name==='NS_ERROR_DOM_QUOTA_REACHED')) { console.warn('Storage quota exceeded'); if(typeof toast==='function') toast(document.documentElement.lang==='en'?'Storage full: export your project as JSON to keep it.':'مساحة التخزين ممتلئة: صدّر مشروعك بصيغة JSON للحفاظ عليه.'); } return false; } }
+};
+
+/* ================= البيانات ================= */
+const CATEGORIES = ['تعليمي','قصصي','تقني','أعمال وريادة','صحة ولياقة','تاريخ وحضارة','علوم وتكنولوجيا','ترفيه وكوميديا','رياضة','سفر ومغامرات'];
+const FRAMEWORKS = [
+  {id:'problem', name:'مشكلة – حل', desc:'نبدأ بالمشكلة ثم الحل خطوة بخطوة'},
+  {id:'hero', name:'رحلة البطل', desc:'قصة بطل يواجه تحديًا وينجح'},
+  {id:'before', name:'قبل / بعد', desc:'مقارنة قبل وبعد التغيير'},
+  {id:'faq', name:'أسئلة شائعة', desc:'إجابات سريعة عن أكثر الأسئلة'},
+  {id:'steps', name:'خطوات عملية', desc:'دليل عملي من البداية للنهاية'}
+];
+const SCENE_TYPES = ['عنوان','نص','صورة','فيديو','ثلاثي الأبعاد','فرشاة فنية','كرة أرضية','خط زمني','شاشة مقسومة','بطاقة اقتباس'];
+const TRANSITIONS = ['تلاشي','انزلاق','قص','تكبير','دوران','موجة'];
+const RECIPES = ['لقطة افتتاحية','زووم سينمائي','بانوراما','مونتاج سريع','لقطة قريبة','انتقال سلس','خاتمة قوية'];
+const MOODS = ['دافئ','بارد','درامي','مرح','غامض','حيوي'];
+const FOLEY = ['مطر','مدينة','طبيعة','مكتب','بحر','ليل'];
+const AGENTS = [
+  {id:'manager', icon:'🎯', name:'المدير التنفيذي', role:'التخطيط والتحقق من الإعدادات'},
+  {id:'writer', icon:'✍️', name:'الكاتب', role:'كتابة السيناريو والمشاهد'},
+  {id:'voice', icon:'🎙️', name:'مهندس الصوت', role:'الأصوات والمؤثرات الصوتية'},
+  {id:'engine', icon:'🎨', name:'محرك المشاهد', role:'المؤثرات البصرية والانتقالات'},
+  {id:'checker', icon:'🛡️', name:'المدقق', role:'مراجعة الجودة والمدة'},
+  {id:'publisher', icon:'📦', name:'الناشر', role:'حزمة النشر والصورة المصغرة'}
+];
+const STYLE_CATS = [
+ {name:'سينمائي', styles:[
+  ['سينمائي فاخر','#14142b','#e94560','🎬'],['نيون ليلي','#0f0c29','#302b63','🌃'],['دراما داكنة','#232526','#414345','🎭'],
+  ['إضاءة ذهبية','#3a1c71','#d76d77','✨'],['كلاسيك هوليوود','#000000','#434343','🎞️'],['إثارة وتشويق','#1f4037','#99f2c8','🔥'],
+  ['رعب نفسي','#0d0d0d','#3a0ca3','👁️']]},
+ {name:'تعليمي', styles:[
+  ['سبورة ذكية','#134e5e','#71b280','📚'],['إنفوجرافيك','#2193b0','#6dd5ed','📊'],['شرح مبسط','#56ab2f','#a8e063','💡'],
+  ['رسوم متحركة','#fc4a1a','#f7b733','🎨'],['خرائط ذهنية','#8e2de2','#4a00e0','🧠'],['بطاقات تعليمية','#ff9966','#ff5e62','🗂️'],
+  ['مختبر افتراضي','#00c9ff','#92fe9d','🔬']]},
+ {name:'تقني', styles:[
+  ['سايبربانك','#0f0c29','#00f5d4','🤖'],['هاكر','#0a0f0a','#00ff41','💻'],['واجهات مستقبلية','#16222a','#3a6073','🖥️'],
+  ['دوائر رقمية','#000428','#004e92','🔌'],['ثلاثي الأبعاد','#232526','#414345','🧊'],['جلاس مورفيزم','#355c7d','#6c5b7b','🪟'],
+  ['تدرج رقمي','#ff416c','#ff4b2b','🌈']]},
+ {name:'أعمال', styles:[
+  ['احترافي رسمي','#1f3c88','#2f80ed','💼'],['ستارت أب','#f7971e','#ffd200','🚀'],['اجتماع مجلس','#141e30','#243b55','🤝'],
+  ['رسوم بيانية','#11998e','#38ef7d','📈'],['أزرق ثقة','#0052d4','#4364f7','🏢'],['ذهبي فاخر','#bf953f','#fcf6ba','👑'],
+  ['مينيمال','#ece9e6','#ffffff','◻️']]},
+ {name:'صحة', styles:[
+  ['طبيعي منعش','#134e5e','#71b280','🌿'],['لياقة وحماس','#f83600','#f9d423','🏋️'],['طبي','#1d976c','#93f9b9','🩺'],
+  ['هادئ مريح','#a8c0ff','#3f2b96','🧘'],['أخضر صحي','#56ab2f','#a8e063','🥗'],['طاقة إيجابية','#f7971e','#ffd200','⚡'],
+  ['تأمل واسترخاء','#5f2c82','#49a09d','🕊️']]},
+ {name:'تاريخ', styles:[
+  ['مخطوطات','#3e2723','#8d6e63','📜'],['عتيق كلاسيكي','#5d4037','#a1887f','🏺'],['خريطة قديمة','#d7ccc8','#8d6e63','🗺️'],
+  ['أثري','#4e342e','#795548','🗿'],['روماني','#263238','#ff70ة','#d7ccc8','#8d6e63','🗺️'],
+  ['أثري','#4e342e','#795548','🗿'],['روماني','#263238','#ff7043','🏛️'],['إسلامي زخرفي','#0b3d2e','#c9a227','🕌'],
+  ['وثائقي','#212121','#616161','🎥']]},
+ {name:'علوم', styles:[
+  ['فضاء','#000000','#533483','🚀'],['مختبر','#283048','#859398','🧪'],['ذرات وجزيئات','#0f2027','#2c5364','⚛️'],
+  ['كوكب','#16222a','#3a6073','🪐'],['فيزياء','#41295a','#2f0743','🧲'],['بيولوجيا','#134e5e','#71b280','🧬'],
+  ['كيمياء ملونة','#fc4a1a','#f7b733','⚗️']]},
+ {name:'ترفيه', styles:[
+  ['كرتوني مرح','#ff9a9e','#fecfef','😄'],['ألوان قوس قزح','#8e2de2','#ff6a00','🌈'],['ألعاب فيديو','#0f0c29','#302b63','🎮'],
+  ['كوميدي','#f7971e','#ffd200','🤣'],['أنمي','#ff416c','#ff4b2b','🌸'],['أسلوب بيكسل','#000000','#0f9b0f','👾'],
+  ['حفلة وأضواء','#12c2e9','#c471ed','🎉']]},
+ {name:'رياضة', styles:[
+  ['ملعب','#0b486b','#3b8686','🏟️'],['سرعة وحركة','#cb2d3e','#ef473a','🏃'],['طاقة','#f83600','#f9d423','🔥'],
+  ['أزرق رياضي','#0052d4','#4364f7','⚽'],['ذهبي بطل','#bf953f','#fcf6ba','🏆'],['ليل مباريات','#141e30','#243b55','🌙'],
+  ['ديناميكي','#ff416c','#ff4b2b','💪']]},
+ {name:'سفر', styles:[
+  ['غروب استوائي','#ff9966','#ff5e62','🌅'],['جبال','#355c7d','#6c5b7b','🏔️'],['مدينة ليلية','#0f0c29','#302b63','🌆'],
+  ['صحراء','#e65c00','#f9d423','🏜️'],['شاطئ','#2193b0','#6dd5ed','🏖️'],['ثلج','#83a4d4','#b6fbff','❄️'],
+  ['مغامرات','#134e5e','#71b280','🧭']]},
+ {name:'طعام', styles:[
+  ['شهي','#cb2d3e','#ef473a','🍔'],['مطبخ','#3a1c71','#d76d77','👨‍🍳'],['مقهى','#6f4e37','#a67c52','☕'],
+  ['وصفة','#56ab2f','#a8e063','📖'],['ألوان دافئة','#f7971e','#ffd200','🍰'],['طازج','#11998e','#38ef7d','🥑'],
+  ['فاخر','#bf953f','#fcf6ba','🍽️']]},
+ {name:'موضة', styles:[
+  ['أنيق','#232526','#414345','👗'],['أزياء','#ff416c','#ff4b2b','👠'],['مينيمال فاخر','#ece9e6','#ffffff','🤍'],
+  ['وردي','#ff9a9e','#fecfef','💖'],['أسود وأبيض','#000000','#434343','🖤'],['باريسي','#355c7d','#6c5b7b','🗼'],
+  ['عصري','#8e2de2','#4a00e0','✨']]},
+ {name:'موسيقى', styles:[
+  ['حفلات','#12c2e9','#c471ed','🎤'],['دي جي','#0f0c29','#00f5d4','🎧'],['كلاسيك','#3e2723','#8d6e63','🎻'],
+  ['جاز','#141e30','#243b55','🎷'],['روك','#cb2d3e','#ef473a','🎸'],['إلكتروني','#41295a','#2f0743','🎹'],
+  ['صوتي','#355c7d','#6c5b7b','🎙️']]},
+ {name:'أطفال', styles:[
+  ['مرح','#ff9a9e','#fecfef','🧸'],['ألوان زاهية','#fc4a1a','#f7b733','🎈'],['قصص قبل النوم','#5f2c82','#49a09d','🌙'],
+  ['تعليمي للأطفال','#56ab2f','#a8e063','🔤'],['حيوانات لطيفة','#11998e','#38ef7d','🐰'],['أشكال وألوان','#2193b0','#6dd5ed','🔺'],
+  ['أغاني','#f7971e','#ffd200','🎵']]},
+ {name:'روحي', styles:[
+  ['إسلامي','#0b3d2e','#c9a227','☪️'],['هادئ','#a8c0ff','#3f2b96','🕊️'],['نوراني','#bf953f','#fcf6ba','🌟'],
+  ['زخارف','#355c7d','#6c5b7b','🏵️'],['مسجد','#0f2027','#2c5364','🕌'],['تأمل','#5f2c82','#49a09d','🧘'],
+  ['سلام','#134e5e','#71b280','🤲']]}
+];
+function getStyle(name){
+  for(let i=0;i<STYLE_CATS.length;i++) for(let j=0;j<STYLE_CATS[i].styles.length;j++){
+    const c=STYLE_CATS[i], s=c.styles[j];
+    if(s[0]===name) return {name, disp:state.lang==='en' ? STYLE_CATS_EN[i].styles[j] : name, c1:s[1], c2:s[2], emoji:s[3], cat:c.name};
+  }
+  return {name:name||'افتراضي', disp:name||'Default', c1:'#1a1a2e', c2:'#7c5cff', emoji:'✨', cat:''};
+}
+/* ================= الترجمة (EN/AR) ================= */
+const CATEGORIES_EN = ['Educational','Storytelling','Tech','Business & Entrepreneurship','Health & Fitness','History & Civilization','Science & Technology','Entertainment & Comedy','Sports','Travel & Adventure'];
+const FRAMEWORKS_EN = [
+  {name:'Problem – Solution', desc:'Start with the problem, then solve it step by step'},
+  {name:'Hero Journey', desc:'A hero faces a challenge and succeeds'},
+  {name:'Before / After', desc:'Compare before and after the change'},
+  {name:'FAQ', desc:'Quick answers to the most common questions'},
+  {name:'Practical Steps', desc:'A hands-on guide from start to finish'}
+];
+const SCENE_TYPES_EN = ['Title','Text','Image','Video','3D','Art Brush','Globe','Timeline','Split Screen','Quote Card'];
+const TRANSITIONS_EN = ['Fade','Slide','Cut','Zoom','Rotate','Wave'];
+const RECIPES_EN = ['Opening Shot','Cinematic Zoom','Panorama','Fast Montage','Close-up','Smooth Transition','Strong Ending'];
+const MOODS_EN = ['Warm','Cold','Dramatic','Fun','Mysterious','Energetic'];
+const FOLEY_EN = ['Rain','City','Nature','Office','Ocean','Night'];
+const AGENTS_EN = [
+  {name:'Executive Manager', role:'Planning & settings validation'},
+  {name:'Writer', role:'Script & scene writing'},
+  {name:'Sound Engineer', role:'Voices & sound effects'},
+  {name:'Scene Engine', role:'Visual effects & transitions'},
+  {name:'Checker', role:'Quality & duration review'},
+  {name:'Publisher', role:'Publish package & thumbnail'}
+];
+const STYLE_CATS_EN = [
+ {name:'Cinematic', styles:['Cinematic Luxe','Neon Night','Dark Drama','Golden Light','Hollywood Classic','Thriller','Psychological Horror']},
+ {name:'Educational', styles:['Smart Board','Infographic','Simple Explainer','Cartoon','Mind Maps','Flashcards','Virtual Lab']},
+ {name:'Tech', styles:['Cyberpunk','Hacker','Futuristic UI','Digital Circuits','3D','Glassmorphism','Digital Gradient']},
+ {name:'Business', styles:['Corporate Pro','Startup','Boardroom','Charts','Trust Blue','Luxury Gold','Minimal']},
+ {name:'Health', styles:['Fresh Natural','Fitness Energy','Medical','Calm & Relaxing','Healthy Green','Positive Energy','Meditation']},
+ {name:'History', styles:['Manuscripts','Antique Classic','Old Map','Archaeological','Roman','Islamic Ornament','Documentary']},
+ {name:'Science', styles:['Space','Laboratory','Atoms & Molecules','Planet','Physics','Biology','Colorful Chemistry']},
+ {name:'Entertainment', styles:['Playful Cartoon','Rainbow Colors','Video Games','Comedy','Anime','Pixel Art','Party Lights']},
+ {name:'Sports', styles:['Stadium','Speed & Motion','Energy','Sport Blue','Champion Gold','Match Night','Dynamic']},
+ {name:'Travel', styles:['Tropical Sunset','Mountains','Night City','Desert','Beach','Snow','Adventures']},
+ {name:'Food', styles:['Appetizing','Kitchen','Café','Recipe','Warm Colors','Fresh','Fine Dining']},
+ {name:'Fashion', styles:['Elegant','Fashion','Luxury Minimal','Pink','Black & White','Parisian','Modern']},
+ {name:'Music', styles:['Concerts','DJ','Classical','Jazz','Rock','Electronic','Acoustic']},
+ {name:'Kids', styles:['Playful','Bright Colors','Bedtime Stories','Kids Learning','Cute Animals','Shapes & Colors','Songs']},
+ {name:'Spiritual', styles:['Islamic','Serene','Radiant','Ornaments','Mosque','Meditation','Peace']}
+];
+const STR = {
+  pollHint:{ar:'مفتاح Pollinations مطلوب لتوليد الصور من enter.pollinations.ai وقد تُطبق رسوم. يُحفظ المفتاح محليًا في المتصفح.', en:'A Pollinations API key from enter.pollinations.ai is required. Usage may incur charges. The key is stored locally in your browser.'},
+  brandSub:{ar:'منصة إنتاج الفيديو بالذكاء الاصطناعي — ٦ وكلاء تنفيذيين', en:'AI video production studio — 6 executive agents'},
+  install:{ar:'📲 تثبيت على الهاتف', en:'📲 Install on phone'},
+  installTitle:{ar:'📲 تثبيت tarik.ai على الهاتف',en:'📲 Install tarik.ai on your phone'},
+  installAndroid:{ar:'Android: افتح الصفحة في Chrome، ثم اضغط ⋮ واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».',en:'Android: Open this page in Chrome, tap ⋮, then choose Install app or Add to Home screen.'},
+  installIos:{ar:'iPhone: افتح الصفحة في Safari، اضغط زر المشاركة ⬆️، ثم اختر «إضافة إلى الشاشة الرئيسية».',en:'iPhone: Open this page in Safari, tap Share ⬆️, then Add to Home Screen.'},
+  installOpen:{ar:'إذا كنت داخل معاينة مدمجة، افتح الصفحة في المتصفح أولًا. يتطلب التثبيت رابط HTTPS يدعم التثبيت.',en:'If you are in an embedded preview, open this page in your browser first. Installation requires a compatible HTTPS address.'},
+  installKeys:{ar:'المفاتيح محفوظة على هذا الجهاز فقط. قد يطلب التطبيق إعادة إدخالها بعد التثبيت، خاصة على iPhone، أو عند تغيير المتصفح.',en:'Keys are stored on this device only. You may need to enter them again after installation, especially on iPhone, or when changing browsers.'},
+  keyStorageWarn:{ar:'تعذّر حفظ المفاتيح دائمًا. افتح التطبيق مباشرة في متصفح الهاتف ثم احفظها مجددًا.',en:'Keys could not be stored persistently. Open the app directly in your phone browser and save them again.'},
+  projects:{ar:'📁 المشاريع', en:'📁 Projects'},
+  keys:{ar:'🔑 مركز المفاتيح', en:'🔑 API Keys'},
+  save:{ar:'💾 حفظ المشروع', en:'💾 Save Project'},
+  srt:{ar:'📝 تصدير SRT', en:'📝 Export SRT'},
+  expJson:{ar:'📤 تصدير JSON', en:'📤 Export JSON'},
+  impJson:{ar:'📥 استيراد JSON', en:'📥 Import JSON'},
+  stylesLib:{ar:'🎨 مكتبة الأنماط', en:'🎨 Style Library'},
+  exportVideo:{ar:'🎥 تصدير فيديو', en:'🎥 Export Video'},
+  recording:{ar:'⏺ جارٍ التسجيل...', en:'⏺ Recording...'},
+  setupTitle:{ar:'⚙️ إعدادات الإنتاج', en:'⚙️ Production Settings'},
+  idea:{ar:'💡 فكرة الفيديو', en:'💡 Video Idea'},
+  ideaPh:{ar:'اكتب فكرتك هنا... مثال: كيف تتعلم البرمجة من الصفر', en:'Write your idea here... e.g. How to learn programming from scratch'},
+  suggestTitles:{ar:'🔍 اقتراح ١٠ عناوين جذابة', en:'🔍 Suggest 10 Catchy Titles'},
+  category:{ar:'🏷️ التصنيف', en:'🏷️ Category'},
+  style:{ar:'🎨 النمط البصري', en:'🎨 Visual Style'},
+  ytRef:{ar:'🔗 مرجع يوتيوب (اختياري)', en:'🔗 YouTube Reference (optional)'},
+  framework:{ar:'📖 إطار السرد', en:'📖 Narrative Framework'},
+  ratio:{ar:'📐 نسبة العرض', en:'📐 Aspect Ratio'},
+  r169:{ar:'16:9 أفقي', en:'16:9 Landscape'},
+  r916:{ar:'9:16 عمودي', en:'9:16 Portrait'},
+  r11:{ar:'1:1 مربع', en:'1:1 Square'},
+  duration:{ar:'⏱️ المدة', en:'⏱️ Duration'},
+  multiVoice:{ar:'🎙️ حوار متعدد الأصوات', en:'🎙️ Multi-voice Dialogue'},
+  mode:{ar:'🎬 وضع التشغيل', en:'🎬 Run Mode'},
+  auto:{ar:'تلقائي', en:'Auto'},
+  director:{ar:'وضع المخرج', en:'Director Mode'},
+  run:{ar:'🚀 تشغيل الإنتاج الكامل', en:'🚀 Run Full Production'},
+  running:{ar:'⏳ جارٍ الإنتاج...', en:'⏳ Producing...'},
+  setupHint:{ar:'التخطيط والسيناريو والمؤثرات تعمل محليًا؛ توليد الصور يحتاج اتصالًا ومفتاح Pollinations. التصدير يشمل المؤثرات فقط دون تعليق صوتي منطوق.', en:'Planning, scripts and effects work locally; image generation requires internet and a Pollinations key. Exports include effects but not spoken narration.'},
+  previewLive:{ar:'🎬 المعاينة الحية', en:'🎬 Live Preview'},
+  sceneOf:{ar:'🎬 المشهد {a} من {b}', en:'🎬 Scene {a} of {b}'},
+  prevScene:{ar:'المشهد السابق', en:'Previous scene'},
+  nextScene:{ar:'المشهد التالي', en:'Next scene'},
+  playPause:{ar:'تشغيل / إيقاف', en:'Play / Pause'},
+  loopT:{ar:'تكرار', en:'Loop'},
+  statScenes:{ar:'مشهد', en:'Scenes'},
+  statDur:{ar:'المدة الكلية', en:'Total Duration'},
+  statWords:{ar:'كلمة', en:'Words'},
+  statStyle:{ar:'النمط البصري', en:'Visual Style'},
+  editorTitle:{ar:'🎬 محرر المشاهد', en:'🎬 Scene Editor'},
+  addScene:{ar:'＋ إضافة مشهد', en:'＋ Add Scene'},
+  genImages:{ar:'🖼 توليد صور', en:'🖼 Generate Images'},
+  foleyTitle:{ar:'🔊 مكتبة المؤثرات الصوتية — توليد مباشر', en:'🔊 Sound Effects Library — Live Synthesis'},
+  foleyPlay:{ar:'▶ تشغيل', en:'▶ Play'},
+  foleyStop:{ar:'⏹ إيقاف', en:'⏹ Stop'},
+  foleyHint:{ar:'تُصنع الأصوات لحظيًا عبر Web Audio — بلا ملفات خارجية', en:'Sounds are synthesized live with Web Audio — no external files'},
+  agentsTitle:{ar:'🤖 غرفة الوكلاء التنفيذيين', en:'🤖 Executive Agents Room'},
+  ready:{ar:'جاهز للتشغيل', en:'Ready to run'},
+  continueBtn:{ar:'⏭ متابعة — الخطوة التالية (وضع المخرج)', en:'⏭ Continue — Next Step (Director Mode)'},
+  keysTitle:{ar:'🔑 مركز مفاتيح API', en:'🔑 API Keys Center'},
+  keysDesc:{ar:'أضف مفاتيحك لتعزيز التوليد. التطبيق يعمل بالكامل دون إنترنت، وعند توفر مفتاح Gemini سيُستخدم تلقائيًا مع تدوير ذكي بين المفاتيح الأربعة عند تجاوز الحصة.', en:'Add your keys to enhance generation. The app works fully offline; when a Gemini key is available it is used automatically with smart rotation across the four keys when quota is exceeded.'},
+  saveKeys:{ar:'💾 حفظ المفاتيح', en:'💾 Save Keys'},
+  stylesTitle:{ar:'🎨 مكتبة الأنماط البصرية — 105 أنماط', en:'🎨 Visual Style Library — 105 Styles'},
+  styleSearchPh:{ar:'🔍 ابحث عن نمط...', en:'🔍 Search a style...'},
+  projectsTitle:{ar:'📁 مكتبة المشاريع', en:'📁 Project Library'},
+  publishTitle:{ar:'📦 حزمة النشر ليوتيوب', en:'📦 YouTube Publish Package'},
+  thumbLabel:{ar:'🖼️ الصورة المصغرة (1280×720)', en:'🖼️ Thumbnail (1280×720)'},
+  downloadPng:{ar:'⬇️ تنزيل PNG', en:'⬇️ Download PNG'},
+  pubTitleL:{ar:'📌 العنوان المقترح', en:'📌 Suggested Title'},
+  pubDescL:{ar:'📝 الوصف', en:'📝 Description'},
+  pubKeysL:{ar:'🔑 الكلمات المفتاحية', en:'🔑 Keywords'},
+  pubChaptersL:{ar:'⏱️ الفصول (Chapters)', en:'⏱️ Chapters'},
+  copy:{ar:'📋 نسخ', en:'📋 Copy'},
+  highlightPh:{ar:'✨ النص المميز (يُبرز أثناء التشغيل)', en:'✨ Highlighted text (highlighted during playback)'},
+  emptyScenes:{ar:'لا توجد مشاهد بعد — شغّل الإنتاج أو أضف مشهدًا يدويًا', en:'No scenes yet — run production or add a scene manually'},
+  noResults:{ar:'لا توجد نتائج', en:'No results'},
+  noProjects:{ar:'لا توجد مشاريع محفوظة بعد', en:'No saved projects yet'},
+  load:{ar:'تحميل', en:'Load'},
+  del:{ar:'حذف', en:'Delete'},
+  agentReady:{ar:'جاهز', en:'Ready'},
+  agentWorking:{ar:'يعمل الآن…', en:'Working…'},
+  agentDone:{ar:'اكتمل ✓', en:'Done ✓'},
+  agentError:{ar:'خطأ ✗', en:'Error ✗'},
+  copied:{ar:'تم النسخ إلى الحافظة ✓', en:'Copied to clipboard ✓'},
+  needIdea:{ar:'اكتب الفكرة أولًا ثم اطلب العناوين 💡', en:'Write the idea first, then request titles 💡'},
+  titlePicked:{ar:'تم اعتماد العنوان: {t}', en:'Title selected: {t}'},
+  titlesLog:{ar:'🔍 تم توليد ١٠ عناوين مقترحة', en:'🔍 Generated 10 suggested titles'},
+  noScenes:{ar:'لا توجد مشاهد — شغّل الإنتاج أولًا', en:'No scenes — run production first'},
+  loopOn:{ar:'التكرار: مفعّل 🔁', en:'Loop: on 🔁'},
+  loopOff:{ar:'التكرار: متوقف', en:'Loop: off'},
+  sceneAdded:{ar:'تمت إضافة مشهد جديد', en:'New scene added'},
+  newSceneText:{ar:'مشهد جديد — اكتب المحتوى هنا', en:'New scene — write content here'},
+  foleyPlaying:{ar:'🔊 جارٍ تشغيل: {f}', en:'🔊 Now playing: {f}'},
+  foleyStopped:{ar:'توقف الصوت', en:'Sound stopped'},
+  saved:{ar:'تم حفظ المشروع: {n}', en:'Project saved: {n}'},
+  savedLog:{ar:'💾 تم حفظ المشروع في المكتبة', en:'💾 Project saved to library'},
+  loaded:{ar:'تم تحميل المشروع ✓', en:'Project loaded ✓'},
+  imported:{ar:'تم استيراد المشروع بنجاح ✓', en:'Project imported successfully ✓'},
+  importFail:{ar:'ملف غير صالح — تأكد من صيغة JSON', en:'Invalid file — check the JSON format'},
+  srtDone:{ar:'تم تصدير ملف SRT ✓', en:'SRT file exported ✓'},
+  jsonDone:{ar:'تم تصدير المشروع JSON ✓', en:'Project JSON exported ✓'},
+  keysSaved:{ar:'تم حفظ المفاتيح ✓', en:'Keys saved ✓'},
+  keyActive:{ar:'المفتاح النشط حاليًا: Gemini #{n} (من {m} مفاتيح — تدوير تلقائي)', en:'Active key: Gemini #{n} (of {m} keys — auto-rotation)'},
+  keyNone:{ar:'المفتاح النشط حاليًا: لا يوجد — يعمل الوضع المحلي', en:'Active key: none — local mode is running'},
+  styleApplied:{ar:'تم تطبيق النمط: {s}', en:'Style applied: {s}'},
+  thumbDone:{ar:'تم تنزيل الصورة المصغرة PNG ✓', en:'Thumbnail PNG downloaded ✓'},
+  installHint:{ar:'لتثبيت التطبيق: من قائمة المتصفح اختر "تثبيت" أو "إضافة إلى الشاشة الرئيسية" 📲', en:'To install: from the browser menu choose "Install" or "Add to Home Screen" 📲'},
+  exportStart:{ar:'⏺ بدأ التسجيل — سيُصدَّر الفيديو عند انتهاء التشغيل', en:'⏺ Recording started — the video will be exported when playback ends'},
+  exportDone:{ar:'تم تصدير الفيديو ✓', en:'Video exported ✓'},
+  exportFail:{ar:'تعذّر التصدير — جرّب متصفحًا أحدث', en:'Export failed — try a newer browser'},
+  imgDone:{ar:'✅ تم توليد {n} صورة', en:'✅ Generated {n} images'},
+  imgFail:{ar:'⚠️ تعذّر توليد الصورة (تحقق من الاتصال)', en:'⚠️ Could not generate image (check connection)'},
+  initLog1:{ar:'✦ tarik.ai جاهز — تم تحميل مشروع تجريبي', en:'✦ tarik.ai is ready — demo project loaded'},
+  initLog2:{ar:'💡 غيّر الفكرة ثم اضغط "تشغيل الإنتاج الكامل" ليعمل الوكلاء الستة', en:'💡 Change the idea, then press "Run Full Production" to start the six agents'},
+  demoIdea:{ar:'كيف يعمل الذكاء الاصطناعي؟', en:'How does AI work?'},
+  demoTitle:{ar:'كيف يعمل الذكاء الاصطناعي؟ شرح مبسط للمبتدئين', en:'How Does AI Work? A Simple Guide for Beginners'},
+  defaultProjName:{ar:'مشروع {d}', en:'Project {d}'},
+  watchNow:{ar:'▶ شاهد الآن — {c}', en:'▶ Watch now — {c}'},
+  inDesc:{ar:'📌 في هذا الفيديو ستتعلم:', en:'📌 In this video you will learn:'},
+  refLine:{ar:'🔗 مرجع مستوحى منه: {u}', en:'🔗 Inspired by: {u}'},
+  subscribeLine:{ar:'🔔 اشترك في القناة وفعل الجرس ليصلك كل جديد', en:'🔔 Subscribe and turn on notifications for more'},
+  newVideo:{ar:'فيديو جديد', en:'New Video'},
+  emptyCanvas:{ar:'شغّل الإنتاج أو أضف مشهدًا للبدء', en:'Run production or add a scene to start'},
+  speaker1:{ar:'المذيع الأول: ', en:'Host 1: '},
+  speaker2:{ar:'المذيع الثاني: ', en:'Host 2: '},
+  fixedText:{ar:'مشهد بلا نص — أضف المحتوى هنا', en:'Empty scene — add content here'},
+  managerCheck:{ar:'🎯 المدير: فحص الإعدادات والتحقق من الجاهزية...', en:'🎯 Manager: checking settings and readiness...'},
+  defaultIdeaWarn:{ar:'⚠️ لم تُدخل فكرة — تم اعتماد موضوع افتراضي', en:'⚠️ No idea entered — using a default topic'},
+  defaultIdea:{ar:'موضوع عام مفيد', en:'A useful general topic'},
+  planLine:{ar:'📋 الخطة: {n} مشهدًا • المدة {m} دقيقة • النمط: {s} • التصنيف: {c}', en:'📋 Plan: {n} scenes • Duration {m} min • Style: {s} • Category: {c}'},
+  writerLog:{ar:'✍️ الكاتب: توليد السيناريو...', en:'✍️ Writer: generating the script...'},
+  geminiTry:{ar:'🔑 محاولة التوليد عبر Gemini (تدوير المفاتيح)...', en:'🔑 Trying Gemini generation (key rotation)...'},
+  localGen:{ar:'📝 تم التوليد محليًا (وضع عدم الاتصال) — {n} مشهد', en:'📝 Generated locally (offline mode) — {n} scenes'},
+  geminiOk:{ar:'✅ تم توليد {n} مشهد عبر Gemini', en:'✅ Generated {n} scenes via Gemini'},
+  voiceLog:{ar:'🎙️ مهندس الصوت: ضبط الأصوات والمؤثرات...', en:'🎙️ Sound Engineer: tuning voices and effects...'},
+  voiceTwo:{ar:'🎙️ تم ضبط صوتين: مذيع أول (رئيسي) + مذيع ثانٍ (ضيف)', en:'🎙️ Two voices set: main host + guest host'},
+  voiceOne:{ar:'🎙️ تم ضبط صوت واحد رئيسي', en:'🎙️ One main voice set'},
+  foleySet:{ar:'🔊 تم تعيين مؤثرات Foley لكل مشهد: {l}', en:'🔊 Foley effects assigned to every scene: {l}'},
+  voiceReady:{ar:'✅ جاهز — جرّب زر تشغيل المؤثرات أسفل المعاينة', en:'✅ Ready — try the effects play button below the preview'},
+  engineLog:{ar:'🎨 محرك المشاهد: توزيع الأنواع والانتقالات...', en:'🎨 Scene Engine: distributing types and transitions...'},
+  engineOk:{ar:'✅ تم توزيع ١٠ أنواع مشاهد و٦ انتقالات و٧ وصفات ShotCraft', en:'✅ Distributed 10 scene types, 6 transitions, 7 ShotCraft recipes'},
+  checkerLog:{ar:'🛡️ المدقق: مراجعة الجودة والمدة...', en:'🛡️ Checker: reviewing quality and duration...'},
+  reportLine:{ar:'📊 التقرير: {n} مشهدًا • المدة الكلية {t} • {w} كلمة{x}', en:'📊 Report: {n} scenes • Total duration {t} • {w} words{x}'},
+  fixedN:{ar:' • تم إصلاح {n} ملاحظة', en:' • fixed {n} issues'},
+  noNotes:{ar:' • لا ملاحظات', en:' • no notes'},
+  publisherLog:{ar:'📦 الناشر: تجهيز حزمة النشر...', en:'📦 Publisher: preparing the publish package...'},
+  publisherOk:{ar:'✅ حزمة النشر جاهزة: عنوان + وصف + كلمات مفتاحية + فصول + صورة مصغرة', en:'✅ Publish package ready: title + description + keywords + chapters + thumbnail'},
+  logStartAuto:{ar:'🚀 بدأ خط الإنتاج — الوضع التلقائي', en:'🚀 Production pipeline started — Auto mode'},
+  logStartDirector:{ar:'🚀 بدأ خط الإنتاج — وضع المخرج (توقف بين الخطوات)', en:'🚀 Production pipeline started — Director mode (pauses between steps)'},
+  directorWait:{ar:'🎬 وضع المخرج: اضغط "متابعة" للخطوة التالية', en:'🎬 Director mode: press "Continue" for the next step'},
+  stepOf:{ar:'الخطوة {a} من {b} — {name}', en:'Step {a} of {b} — {name}'},
+  doneAll:{ar:'اكتمل الإنتاج بنجاح ✅', en:'Production completed successfully ✅'},
+  doneLog:{ar:'🎉 اكتمل الإنتاج! راجع المشاهد وحزمة النشر.', en:'🎉 Production complete! Review the scenes and publish package.'},
+  prodDoneToast:{ar:'اكتمل الإنتاج بنجاح 🎉', en:'Production completed 🎉'},
+  errLine:{ar:'❌ خطأ في {id}: {msg}', en:'❌ Error in {id}: {msg}'},
+  chapterIntro:{ar:'المقدمة', en:'Intro'}
+};
+function t(k){ const e = STR[k]; return e ? (e[state.lang] || e.ar || k) : k; }
+function durLabel(n){ return state.lang === 'en' ? n + ' min' : n + (n === 1 ? ' دقيقة' : ' دقائق'); }
+function catDisp(arName){ if(state.lang !== 'en') return arName; const i = CATEGORIES.indexOf(arName); return i >= 0 ? CATEGORIES_EN[i] : arName; }
+function pairList(arList, enList){ return arList.map((v, i) => [v, state.lang === 'en' ? enList[i] : v]); }
+function optsP(pairs, cur){ return pairs.map(p => '<option value="' + esc(p[0]) + '"' + (p[0] === cur ? ' selected' : '') + '>' + esc(p[1]) + '</option>').join(''); }
+
+/* ================= الحالة ================= */
+const state = {
+  lang: store.get('nur_lang') === 'en' ? 'en' : 'ar',
+  project: {
+    title:'', idea:'', category:'علوم وتكنولوجيا', style:'سايبربانك',
+    framework:'steps', ratio:'16:9', durationMin:5, multiVoice:true,
+    mode:'auto', ytRef:'', scenes:[]
+  },
+  keys: { pollinations:'', gemini:['','','',''], groq:'', hf:'', pixabay:'', openrouter:'' },
+  keyIndex: 0,
+  playing:false, loop:false, currentScene:0, sceneTime:0,
+  running:false, plan:null
+};
+let autosaveTimer = null;
+function autosave(){
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(()=>{ store.set('nur_autosave', JSON.stringify(state.project)); }, 400);
+}
+
+/* ================= سجل الوكلاء ================= */
+function log(msg, cls){
+  const box = $('#logBox');
+  const t = new Date().toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+  const div = document.createElement('div');
+  div.innerHTML = '<span class="lt">'+t+'</span><span class="'+(cls||'')+'">'+esc(msg)+'</span>';
+  box.appendChild(div); box.scrollTop = box.scrollHeight;
+}
+
+/* ================= بناء الواجهة ================= */
+function buildAgents(){
+  $('#agentList').innerHTML = AGENTS.map((a,i)=>'<div class="agent" id="agent-'+a.id+'"><div class="ag-icon">'+a.icon+'</div><div class="ag-info"><div class="ag-name">'+esc(state.lang==='en'?AGENTS_EN[i].name:a.name)+'</div><div class="ag-role">'+esc(state.lang==='en'?AGENTS_EN[i].role:a.role)+'</div></div><div class="ag-status">'+t('agentReady')+'</div></div>').join('');
+}
+function setAgent(id, st){
+  const el=$('#agent-'+id); if(!el) return;
+  el.classList.remove('working','done','error'); if(st!=='idle') el.classList.add(st);
+  el.querySelector('.ag-status').textContent=t(({working:'agentWorking',done:'agentDone',error:'agentError'})[st]||'agentReady');
+}
+function resetAgents(){ AGENTS.forEach(a=>setAgent(a.id,'idle')); $('#overallFill').style.width='0%'; $('#overallTxt').textContent=t('ready'); }
+function buildSetup(){
+  const en = state.lang === 'en';
+  $('#catSelect').innerHTML = CATEGORIES.map((c, i) => '<option value="'+esc(c)+'">'+esc(en ? CATEGORIES_EN[i] : c)+'</option>').join('');
+  let opt = '';
+  for(let ci = 0; ci < STYLE_CATS.length; ci++){
+    const c = STYLE_CATS[ci];
+    opt += '<optgroup label="'+esc(en ? STYLE_CATS_EN[ci].name : c.name)+'">' + c.styles.map((s, si) => '<option value="'+esc(s[0])+'">'+s[3]+' '+esc(en ? STYLE_CATS_EN[ci].styles[si] : s[0])+'</option>').join('') + '</optgroup>';
+  }
+  $('#styleSelect').innerHTML = opt;
+  $('#frameworks').innerHTML = FRAMEWORKS.map((f, i) =>
+    '<button class="fw-card" data-fw="'+f.id+'"><b>'+(en ? FRAMEWORKS_EN[i].name : f.name)+'</b><small>'+(en ? FRAMEWORKS_EN[i].desc : f.desc)+'</small></button>').join('');
+  $('#foleySelect').innerHTML = FOLEY.map((f, i) => '<option value="'+esc(f)+'">'+esc(en ? FOLEY_EN[i] : f)+'</option>').join('');
+}
+function syncSetupUI(){
+  const p = state.project;
+  $('#ideaInput').value = p.idea || '';
+  $('#catSelect').value = p.category;
+  $('#styleSelect').value = p.style;
+  $('#ytRef').value = p.ytRef || '';
+  $$('#frameworks .fw-card').forEach(b => b.classList.toggle('on', b.dataset.fw === p.framework));
+  $$('#ratioSeg button').forEach(b => b.classList.toggle('on', b.dataset.r === p.ratio));
+  $$('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === p.mode));
+  $('#durRange').value = p.durationMin;
+  $('#durVal').textContent = durLabel(p.durationMin);
+  $('#multiVoice').checked = !!p.multiVoice;
+  updateStyleBadge();
+}
+function updateStyleBadge(){
+  const st = getStyle(state.project.style);
+  $('#styleBadge').textContent = st.emoji + ' ' + st.disp;
+  $('#statStyle').textContent = st.disp;
+}
+function bindSetup(){
+  const p = new Proxy({}, {get:(_,k)=>state.project[k], set:(_,k,v)=>(state.project[k]=v,true)});
+  $('#ideaInput').addEventListener('input', e => { p.idea = e.target.value; autosave(); });
+  $('#catSelect').addEventListener('change', e => { p.category = e.target.value; autosave(); });
+  $('#styleSelect').addEventListener('change', e => { p.style = e.target.value; updateStyleBadge(); autosave(); });
+  $('#ytRef').addEventListener('input', e => { p.ytRef = e.target.value; autosave(); });
+  $('#frameworks').addEventListener('click', e => {
+    const b = e.target.closest('.fw-card'); if(!b) return;
+    p.framework = b.dataset.fw; syncSetupUI(); autosave();
+  });
+  $('#ratioSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    p.ratio = b.dataset.r; resizeCanvas(); syncSetupUI(); autosave();
+  });
+  $('#modeSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    p.mode = b.dataset.m; syncSetupUI(); autosave();
+  });
+  $('#durRange').addEventListener('input', e => {
+    p.durationMin = +e.target.value;
+    $('#durVal').textContent = durLabel(p.durationMin);
+    autosave();
+  });
+  $('#multiVoice').addEventListener('change', e => { p.multiVoice = e.target.checked; autosave(); });
+  $('#btnTitles').addEventListener('click', () => {
+    const idea = p.idea.trim();
+    if(!idea){ toast(t('needIdea')); return; }
+    const box = $('#titlesBox');
+    box.innerHTML = titleTemplates(idea).map(t =>
+      '<button class="title-item">'+esc(t)+'</button>').join('');
+    box.querySelectorAll('.title-item').forEach(b => b.addEventListener('click', () => {
+      p.title = b.textContent; autosave(); toast(t('titlePicked').replace('{t}',p.title));
+    }));
+    log(t('titlesLog'), 'ok');
+  });
+}
+/* ================= العناوين والسيناريو ================= */
+function titleTemplates(idea){
+  const tt = (idea||'').trim() || (state.lang === 'en' ? 'this topic' : 'هذا الموضوع');
+  if(state.lang === 'en'){
+    return [
+      'How to Master ' + tt + ' in Simple Steps',
+      'Your Complete Guide to ' + tt + ' from Scratch',
+      tt + ': Secrets Most People Do Not Know',
+      'Why Everyone Fails at ' + tt + '?',
+      tt + ' from Zero to Pro',
+      '5 Fatal Mistakes in ' + tt + ' You Must Avoid',
+      'The Full Truth About ' + tt + ' Nobody Told You',
+      tt + ' in Just 10 Minutes!',
+      'How ' + tt + ' Changed My Life Completely',
+      'The Future of ' + tt + ': What Awaits Us?'
+    ];
+  }
+  return [
+    'كيف تتقن ' + tt + ' في خطوات بسيطة؟',
+    'دليلك الشامل إلى ' + tt + ' من الصفر',
+    tt + ': أسرار لا يعرفها الكثيرون',
+    'لماذا يفشل الجميع في ' + tt + '؟',
+    tt + ' من الصفر إلى الاحتراف',
+    '٥ أخطاء قاتلة في ' + tt + ' يجب تجنبها',
+    'الحقيقة الكاملة عن ' + tt + ' التي لم يخبرك بها أحد',
+    tt + ' في ١٠ دقائق فقط!',
+    'كيف غيّر ' + tt + ' حياتي تمامًا؟',
+    'مستقبل ' + tt + ': ما الذي ينتظرنا؟'
+  ];
+}
+function localScript(idea, fw, n){
+  if(state.lang === 'en'){
+    const EN = {
+      problem: [
+        'Are you struggling with ' + idea + '?',
+        'You are not alone — many people face this every day',
+        'The problem is deeper than it first appears',
+        'Let us uncover the real reasons behind it',
+        'Now, here is the solution, step by step',
+        'Step one: start with the right fundamentals',
+        'Step two: apply with consistency and patience',
+        'Step three: track results and adjust your path',
+        'This way you will get an amazing result',
+        'Remember: consistency is the secret of success',
+        'Share your experience in the comments',
+        'Subscribe for more content'
+      ],
+      hero: [
+        'The story begins from zero',
+        'Our hero faced a huge challenge in ' + idea,
+        'Every early attempt failed',
+        'But determination was stronger than every difficulty',
+        'At a decisive moment, the secret was revealed',
+        'He started applying what he learned, step by step',
+        'The challenges grew, but he never gave up',
+        'With every day, he got closer to his goal',
+        'Finally, what seemed impossible became real',
+        'This is not just a story — it is a lesson in perseverance',
+        'Your story starts here',
+        'Subscribe for more inspiring stories'
+      ],
+      before: [
+        'Before: things were running randomly',
+        'No plan, no system, no results',
+        'Time was wasted and effort went in vain',
+        'Then came the turning point',
+        'One decision changed everything',
+        'We started applying ' + idea + ' seriously',
+        'Week one: difficulties and challenges',
+        'Week two: results started to appear',
+        'After a month: the difference was clear to everyone',
+        'After: a clear system and real results',
+        'The difference between before and after? One decision',
+        'Start today and share your result'
+      ],
+      faq: [
+        'A common question: what is ' + idea + '?',
+        'Simply put: it is a skill you can learn the right way',
+        'Another question: does it take a long time?',
+        'The answer: it depends on your commitment, but starting is fast',
+        'An important question: what is the biggest beginner mistake?',
+        'The biggest mistake: rushing and skipping the fundamentals',
+        'Question: do I need special tools?',
+        'No — start with what you have, then upgrade your tools',
+        'Question: how do I know I am on the right track?',
+        'Track your progress weekly and compare with yesterday\'s self',
+        'Final question: where do I start?',
+        'Start now — the best time was yesterday, the second best is today'
+      ],
+      steps: [
+        'Welcome to this practical guide',
+        'Today we will learn ' + idea + ' step by step',
+        'Step one: prepare your tools and set your goal',
+        'Step two: understand the fundamentals well',
+        'Step three: apply it on a real example',
+        'Step four: avoid the common mistakes',
+        'Step five: repeat until you master the skill',
+        'Step six: measure results and improve your performance',
+        'Golden tip: patience and consistency beat speed',
+        'With these steps you will reach your goal with confidence',
+        'Share your progress in the comments',
+        'Subscribe and turn on the bell for more'
+      ]
+    };
+    const baseEn = EN[fw] || EN.problem;
+    const outEn = []; let j = 0;
+    while(outEn.length < n){ outEn.push(baseEn[j % baseEn.length]); j++; }
+    return outEn;
+  }
+  const T = {
+    problem: [
+      'هل تعاني من مشكلة ' + idea + '؟',
+      'أنت لست وحدك، فهذه المشكلة تواجه الكثيرين كل يوم',
+      'المشكلة أعمق مما تبدو عليه في البداية',
+      'دعنا نكشف الأسباب الحقيقية وراء هذه المشكلة',
+      'والآن، إليك الحل خطوة بخطوة',
+      'الخطوة الأولى: ابدأ بالأساسيات الصحيحة',
+      'الخطوة الثانية: طبّق باستمرارية وصبر',
+      'الخطوة الثالثة: راقب النتائج وعدّل المسار',
+      'بهذه الطريقة ستحصل على نتيجة مذهلة',
+      'تذكّر: الاستمرارية هي سر النجاح',
+      'شاركنا تجربتك في التعليقات',
+      'اشترك في القناة ليصلك كل جديد'
+    ],
+    hero: [
+      'تبدأ الحكاية من نقطة الصفر',
+      'كان البطل يواجه تحديًا كبيرًا في ' + idea,
+      'كل المحاولات الأولى باءت بالفشل',
+      'لكن الإصرار كان أقوى من كل الصعوبات',
+      'لحظة حاسمة، اكتشف السر',
+      'بدأ يطبق ما تعلمه خطوة بخطوة',
+      'التحديات اشتدت، لكنه لم يستسلم',
+      'ومع كل يوم، كان يقترب من هدفه',
+      'وأخيرًا، تحقق ما كان يبدو مستحيلًا',
+      'هذه ليست مجرد قصة، بل درس في الإصرار',
+      'قصتك أنت تبدأ من هنا',
+      'اشترك لمتابعة المزيد من القصص الملهمة'
+    ],
+    before: [
+      'قبل: كانت الأمور تسير بشكل عشوائي',
+      'لا خطة، لا نظام، ولا نتائج تُذكر',
+      'الوقت يضيع والجهد يذهب هباءً',
+      'ثم جاءت نقطة التحول',
+      'قرار واحد غيّر كل شيء',
+      'بدأنا بتطبيق ' + idea + ' بجدية',
+      'الأسبوع الأول: صعوبات وتحديات',
+      'الأسبوع الثاني: بدأت النتائج تظهر',
+      'بعد شهر: الفرق أصبح واضحًا للجميع',
+      'بعد: نظام واضح ونتائج ملموسة',
+      'الفرق بين قبل وبعد؟ قرار واحد فقط',
+      'ابدأ اليوم، وشاركنا نتيجتك'
+    ],
+    faq: [
+      'سؤال يتردد كثيرًا: ما هو ' + idea + '؟',
+      'ببساطة: هو مهارة يمكن تعلمها بالطريقة الصحيحة',
+      'سؤال آخر: هل يحتاج وقتًا طويلًا؟',
+      'الإجابة: يعتمد على التزامك، لكن البداية سريعة',
+      'سؤال مهم: ما أكبر خطأ يقع فيه المبتدئون؟',
+      'الخطأ الأكبر: التسرع وتخطي الأساسيات',
+      'سؤال: هل أحتاج أدوات خاصة؟',
+      'لا، ابدأ بالمتاح ثم طوّر أدواتك',
+      'سؤال: كيف أتأكد أنني على الطريق الصحيح؟',
+      'راقب تقدمك أسبوعيًا وقارن بنفسك بالأمس',
+      'سؤال أخير: من أين أبدأ؟',
+      'ابدأ الآن، فأفضل وقت كان الأمس، وثاني أفضل وقت هو اليوم'
+    ],
+    steps: [
+      'مرحبًا بكم في هذا الدليل العملي',
+      'اليوم سنتعلم ' + idea + ' خطوة بخطوة',
+      'الخطوة الأولى: جهّز أدواتك وحدد هدفك',
+      'الخطوة الثانية: افهم الأساسيات جيدًا',
+      'الخطوة الثالثة: طبّق عمليًا على مثال حقيقي',
+      'الخطوة الرابعة: تجنب الأخطاء الشائعة',
+      'الخطوة الخامسة: كرر حتى تتقن المهارة',
+      'الخطوة السادسة: قس النتائج وطوّر أداءك',
+      'نصيحة ذهبية: الصبر والاستمرارية أهم من السرعة',
+      'بهذه الخطوات ستصل إلى هدفك بثقة',
+      'شاركنا تقدمك في التعليقات',
+      'اشترك وفعل الجرس ليصلك كل جديد'
+    ]
+  };
+  const base = T[fw] || T.problem;
+  const out = []; let i = 0;
+  while(out.length < n){ out.push(base[i % base.length]); i++; }
+  return out;
+}
+async function geminiGenerate(prompt){
+  const keys = state.keys.gemini.filter(Boolean);
+  if(!keys.length) return null;
+  for(let i = 0; i < keys.length; i++){
+    const key = keys[(state.keyIndex + i) % keys.length];
+    try{
+      const ctrl = new AbortController();
+      const to = setTimeout(()=>ctrl.abort(), 9000);
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=' + encodeURIComponent(key), {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({contents:[{parts:[{text:prompt}]}]}), signal: ctrl.signal
+      });
+      clearTimeout(to);
+      if(!res.ok) continue;
+      const data = await res.json();
+      const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+      if(text){
+        state.keyIndex = (state.keyIndex + i + 1) % keys.length;
+        updateKeyStatus();
+        return text;
+      }
+    }catch(e){ /* جرّب المفتاح التالي */ }
+  }
+  return null;
+}
+
+/* ================= خط الإنتاج (الوكلاء) ================= */
+let continueResolver = null;
+function waitContinue(){
+  return new Promise(res => {
+    continueResolver = res;
+    $('#btnContinue').classList.remove('hidden');
+  });
+}
+async function agentManager(){
+  log(t('managerCheck'));
+  if(!state.project.idea.trim()){ state.project.idea=t('defaultIdea'); $('#ideaInput').value=state.project.idea; log(t('defaultIdeaWarn'),'warn'); }
+  if(!state.project.title) state.project.title=titleTemplates(state.project.idea)[0];
+  const total=state.project.durationMin*60;
+  state.plan={total,count:clamp(Math.round(total/18),4,30)};
+  log(t('planLine').replace('{n}',state.plan.count).replace('{m}',state.project.durationMin).replace('{s}',getStyle(state.project.style).disp).replace('{c}',catDisp(state.project.category)),'ok');
+  await wait(700);
+}
+async function agentWriter(){
+  log(t('writerLog'));
+  const n = state.plan.count;
+  let lines = null;
+  if(state.keys.gemini.some(Boolean)){
+    log(t('geminiTry'));
+    const fwName = (FRAMEWORKS.find(f => f.id === state.project.framework) || {}).name || '';
+    const prompt = state.lang==='en' ? 'Write a YouTube script in English about '+state.project.idea+'. Narrative framework: '+fwName+'. Write '+n+' scenes, one per line, without numbering or headings.' : 'اكتب سيناريو فيديو يوتيوب بالعربية عن "' + state.project.idea + '". التصنيف: ' + state.project.category + '. إطار السرد: ' + fwName + '. اكتب ' + n + ' مشاهد، كل مشهد في سطر مستقل، بدون ترقيم وبدون عناوين.';
+    const txt = await geminiGenerate(prompt);
+    if(txt){
+      lines = txt.split('\n').map(s => s.trim()).filter(s => s.length > 3);
+      if(lines.length < 3) lines = null;
+    }
+  }
+  if(!lines){
+    lines = localScript(state.project.idea, state.project.framework, n);
+    log(t('localGen').replace('{n}', lines.length), 'ok');
+  } else {
+    log(t('geminiOk').replace('{n}', lines.length), 'ok');
+  }
+  const per = state.plan.total / lines.length;
+  state.project.scenes = lines.map((line, i) => ({
+    text: state.project.multiVoice ? (i % 2 ? t('speaker2') : t('speaker1')) + line : line,
+    type: i === 0 ? 'عنوان' : (i === lines.length - 1 ? 'بطاقة اقتباس' : 'نص'),
+    transition: TRANSITIONS[i % TRANSITIONS.length],
+    recipe: RECIPES[i % RECIPES.length],
+    mood: MOODS[i % MOODS.length],
+    foley: FOLEY[i % FOLEY.length],
+    duration: Math.max(3, Math.round(per)),
+    highlight: ''
+  }));
+  state.currentScene = 0; state.sceneTime = 0;
+  renderSceneList(); updateStats(); autosave();
+  await wait(600);
+}
+async function agentVoice(){
+  log(state.lang==='en'?'🎙️ Assigning speaker labels and sound effects (no synthesized narration).':'🎙️ تعيين أسماء المتحدثين والمؤثرات الصوتية (دون تعليق صوتي مُولّد).');
+  $('#foleySelect').value=state.project.scenes[0]?.foley||FOLEY[0];
+  await wait(600);
+}
+async function agentEngine(){
+  log(t('engineLog'));
+  const types = ['عنوان','نص','صورة','فيديو','ثلاثي الأبعاد','فرشاة فنية','كرة أرضية','خط زمني','شاشة مقسومة','بطاقة اقتباس'];
+  state.project.scenes.forEach((sc, i) => {
+    if(i > 0 && i < state.project.scenes.length - 1) sc.type = types[i % types.length];
+    sc.transition = TRANSITIONS[i % TRANSITIONS.length];
+    sc.recipe = RECIPES[i % RECIPES.length];
+    sc.mood = MOODS[i % MOODS.length];
+  });
+  renderSceneList(); autosave();
+  log(t('engineOk'), 'ok');
+  await wait(600);
+}
+async function agentChecker(){
+  log(t('checkerLog')); let fixed=0;
+  state.project.scenes.forEach(sc=>{if(!sc.text||!sc.text.trim()){sc.text=t('fixedText');fixed++;} if(!sc.duration||sc.duration<2){sc.duration=5;fixed++;} if(!SCENE_TYPES.includes(sc.type))sc.type='نص';});
+  const total=state.project.scenes.reduce((a,s)=>a+(+s.duration||0),0), words=state.project.scenes.reduce((a,s)=>a+(s.text||'').split(/\s+/).filter(Boolean).length,0);
+  renderSceneList(); updateStats(); autosave();
+  log(t('reportLine').replace('{n}',state.project.scenes.length).replace('{t}',fmtTime(total)).replace('{w}',words).replace('{x}',fixed?t('fixedN').replace('{n}',fixed):t('noNotes')),'ok'); await wait(600);
+}
+async function agentPublisher(){ log(t('publisherLog'));buildPublish();renderThumbnail();openModal('#modalPublish');log(t('publisherOk'),'ok');await wait(500); }
+async function runPipeline(){
+  if(state.running) return;
+  state.running = true;
+  const btn = $('#btnRun');
+  btn.disabled = true; btn.textContent = t('running');
+  resetAgents(); $('#logBox').innerHTML = '';
+  log(state.project.mode === 'director' ? t('logStartDirector') : t('logStartAuto'));
+  const steps = [
+    ['manager', agentManager], ['writer', agentWriter], ['voice', agentVoice],
+    ['engine', agentEngine], ['checker', agentChecker], ['publisher', agentPublisher]
+  ];
+  for(let i = 0; i < steps.length; i++){
+    const [id, fn] = steps[i];
+    setAgent(id, 'working');
+    try{ await fn(); setAgent(id, 'done'); }
+    catch(e){ setAgent(id, 'error'); log(t('errLine').replace('{id}', id).replace('{msg}', e.message), 'err'); }
+    $('#overallFill').style.width = ((i + 1) / steps.length * 100) + '%';
+    $('#overallTxt').textContent = t('stepOf').replace('{a}', i + 1).replace('{b}', steps.length).replace('{name}', state.lang === 'en' ? AGENTS_EN[i].name : AGENTS[i].name);
+    if(state.project.mode === 'director' && i < steps.length - 1){
+      log(t('directorWait'), 'warn');
+      await waitContinue();
+    }
+  }
+  $('#overallTxt').textContent = t('doneAll');
+  log(t('doneLog'), 'ok');
+  toast(t('prodDoneToast'));
+  state.running = false;
+  btn.disabled = false; btn.textContent = t('run');
+}
+
+/* ================= محرر المشاهد ================= */
+function opts(list, cur){ return list.map(o => '<option value="'+esc(o)+'"'+(o===cur?' selected':'')+'>'+esc(o)+'</option>').join(''); }
+function renderSceneList(){
+  const box = $('#sceneList');
+  const scenes = state.project.scenes;
+  const en = state.lang === 'en';
+  if(!scenes.length){
+    box.innerHTML = '<p class="muted" style="text-align:center;padding:20px">'+t('emptyScenes')+'</p>';
+    return;
+  }
+  box.innerHTML = scenes.map((sc, i) =>
+    '<div class="scene-card'+(i===state.currentScene?' active':'')+'" data-i="'+i+'">' +
+      '<div class="sc-head">' +
+        '<span class="sc-num">'+(i+1)+'</span>' +
+        '<span class="sc-type-badge">'+esc(en ? (SCENE_TYPES_EN[SCENE_TYPES.indexOf(sc.type)] || sc.type) : sc.type)+'</span>' +
+        '<span class="sc-dur">'+(en ? sc.duration + 's' : sc.duration + ' ث')+'</span>' +
+        '<div class="sc-actions">' +
+          '<button data-act="img" title="'+t('genImages')+'">🖼</button>' +
+          '<button data-act="up" title="▲">▲</button>' +
+          '<button data-act="down" title="▼">▼</button>' +
+          '<button data-act="dup" title="⧉">⧉</button>' +
+          '<button data-act="del" title="🗑">🗑</button>' +
+        '</div>' +
+      '</div>' +
+      '<textarea class="f-text" rows="2">'+esc(sc.text)+'</textarea>' +
+      '<div class="sc-grid">' +
+        '<label>'+(en ? 'Type' : 'النوع')+'<select class="f-type">'+optsP(pairList(SCENE_TYPES, SCENE_TYPES_EN), sc.type)+'</select></label>' +
+        '<label>'+(en ? 'Transition' : 'الانتقال')+'<select class="f-trans">'+optsP(pairList(TRANSITIONS, TRANSITIONS_EN), sc.transition)+'</select></label>' +
+        '<label>'+(en ? 'Recipe' : 'الوصفة')+'<select class="f-recipe">'+optsP(pairList(RECIPES, RECIPES_EN), sc.recipe)+'</select></label>' +
+        '<label>'+(en ? 'Mood' : 'المزاج')+'<select class="f-mood">'+optsP(pairList(MOODS, MOODS_EN), sc.mood)+'</select></label>' +
+        '<label>'+(en ? 'Sound' : 'الصوت')+'<select class="f-foley">'+optsP(pairList(FOLEY, FOLEY_EN), sc.foley)+'</select></label>' +
+        '<label>'+(en ? 'Duration (s)' : 'المدة (ث)')+'<input type="number" class="f-dur" min="2" max="300" value="'+sc.duration+'"></label>' +
+      '</div>' +
+      '<input class="f-highlight" placeholder="'+t('highlightPh')+'" value="'+esc(sc.highlight||'')+'">' +
+    '</div>').join('');
+  $('#sceneLabel').textContent = t('sceneOf').replace('{a}', state.currentScene + 1).replace('{b}', scenes.length);
+}
+function bindSceneEditor(){
+  const box = $('#sceneList');
+  box.addEventListener('input', e => {
+    const card = e.target.closest('.scene-card'); if(!card) return;
+    const sc = state.project.scenes[+card.dataset.i]; if(!sc) return;
+    const c = e.target.classList;
+    if(c.contains('f-text')) sc.text = e.target.value;
+    else if(c.contains('f-dur')) sc.duration = clamp(+e.target.value || 5, 2, 300);
+    else if(c.contains('f-highlight')) sc.highlight = e.target.value;
+    updateStats(); autosave();
+  });
+  box.addEventListener('change', e => {
+    const card = e.target.closest('.scene-card'); if(!card) return;
+    const sc = state.project.scenes[+card.dataset.i]; if(!sc) return;
+    const c = e.target.classList;
+    if(c.contains('f-type')){ sc.type = e.target.value; card.querySelector('.sc-type-badge').textContent = sc.type; }
+    else if(c.contains('f-trans')) sc.transition = e.target.value;
+    else if(c.contains('f-recipe')) sc.recipe = e.target.value;
+    else if(c.contains('f-mood')) sc.mood = e.target.value;
+    else if(c.contains('f-foley')) sc.foley = e.target.value;
+    autosave();
+  });
+  box.addEventListener('click', e => {
+    const card = e.target.closest('.scene-card'); if(!card) return;
+    const i = +card.dataset.i;
+    const btn = e.target.closest('button[data-act]');
+    if(btn){
+      e.stopPropagation();
+      const scenes = state.project.scenes, act = btn.dataset.act;
+      if(act === 'img'){
+        if(!state.keys.pollinations){toast(state.lang==='en'?'Add a Pollinations API key first.':'أضف مفتاح Pollinations أولًا.');openModal('#modalKeys');return;}
+        btn.textContent = '⏳';
+        generateSceneImage(i)
+          .then(() => { renderSceneList(); toast(t('imgDone').replace('{n}', 1)); })
+          .catch((e) => { renderSceneList(); toast(e.message || t('imgFail')); });
+        return;
+      }
+      if(act === 'up' && i > 0){ [scenes[i-1], scenes[i]] = [scenes[i], scenes[i-1]]; state.currentScene = i - 1; }
+      else if(act === 'down' && i < scenes.length - 1){ [scenes[i+1], scenes[i]] = [scenes[i], scenes[i+1]]; state.currentScene = i + 1; }
+      else if(act === 'dup'){ scenes.splice(i + 1, 0, JSON.parse(JSON.stringify(scenes[i]))); state.currentScene = i + 1; }
+      else if(act === 'del'){ scenes.splice(i, 1); state.currentScene = clamp(state.currentScene, 0, Math.max(0, scenes.length - 1)); }
+      state.sceneTime = 0;
+      renderSceneList(); updateStats(); autosave();
+      return;
+    }
+    state.currentScene = i; state.sceneTime = 0;
+    renderSceneList();
+  });
+  $('#btnAddScene').addEventListener('click', () => {
+    state.project.scenes.push({ text:t('newSceneText'), type:'نص', transition:'تلاشي', recipe:'لقطة افتتاحية', mood:'دافئ', foley:'طبيعة', duration:8, highlight:'' });
+    state.currentScene = state.project.scenes.length - 1; state.sceneTime = 0;
+    renderSceneList(); updateStats(); autosave();
+    toast(t('sceneAdded'));
+  });
+}
+function updateStats(){
+  const scenes = state.project.scenes;
+  const total = scenes.reduce((a, s) => a + (+s.duration || 0), 0);
+  const words = scenes.reduce((a, s) => a + (s.text || '').split(/\s+/).filter(Boolean).length, 0);
+  $('#statScenes').textContent = scenes.length;
+  $('#statDur').textContent = fmtTime(total);
+  $('#statWords').textContent = words;
+}
+/* ================= محرك المعاينة (Canvas) ================= */
+const cv = $('#preview'), ctx = cv.getContext('2d');
+function resizeCanvas(){
+  const r = state.project.ratio;
+  if(r === '9:16'){ cv.width = 540; cv.height = 960; }
+  else if(r === '1:1'){ cv.width = 720; cv.height = 720; }
+  else { cv.width = 960; cv.height = 540; }
+}
+function wrapLines(g, text, maxW){
+  const words = String(text || '').split(/\s+/).filter(Boolean);
+  const lines = []; let cur = '';
+  for(const w of words){
+    const test = cur ? cur + ' ' + w : w;
+    if(g.measureText(test).width > maxW && cur){ lines.push(cur); cur = w; }
+    else cur = test;
+  }
+  if(cur) lines.push(cur);
+  return lines;
+}
+function roundRect(g, x, y, w, h, r){
+  g.beginPath();
+  g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function drawBG(g, W, H, st, idle){
+  const grad = g.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, st.c1); grad.addColorStop(1, st.c2);
+  g.fillStyle = grad; g.fillRect(0, 0, W, H);
+  const bx = W * (0.3 + 0.25 * Math.sin(idle * 0.3)), by = H * (0.3 + 0.2 * Math.cos(idle * 0.25));
+  const rg = g.createRadialGradient(bx, by, 0, bx, by, Math.min(W, H) * 0.55);
+  rg.addColorStop(0, 'rgba(255,255,255,.14)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  const vg = g.createRadialGradient(W/2, H/2, Math.min(W,H)*0.4, W/2, H/2, Math.max(W,H)*0.75);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.45)');
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+}
+function applyTransition(g, name, t, W, H){
+  if(t >= 0.5) return;
+  const k = t / 0.5;
+  if(name === 'تلاشي') g.globalAlpha = k;
+  else if(name === 'انزلاق') g.translate((1 - k) * W * 0.35, 0);
+  else if(name === 'تكبير'){ const s = 0.75 + 0.25 * k; g.translate(W/2, H/2); g.scale(s, s); g.translate(-W/2, -H/2); }
+  else if(name === 'دوران'){ g.translate(W/2, H/2); g.rotate((1 - k) * 0.25); g.translate(-W/2, -H/2); }
+  else if(name === 'موجة') g.translate(0, Math.sin(k * Math.PI) * 24 * (1 - k));
+}
+function drawCaption(g, W, H, text){
+  if(!text) return;
+  g.font = '600 ' + Math.floor(Math.min(W, H) * 0.045) + 'px "Segoe UI",Tahoma,sans-serif';
+  g.fillStyle = 'rgba(255,255,255,.92)'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  wrapLines(g, text, W * 0.8).slice(0, 2).forEach((l, i) => g.fillText(l, W/2, H * 0.8 + i * Math.min(W, H) * 0.06));
+}
+function drawSubtitle(g, W, H, text){
+  if(!text) return;
+  g.font = '600 ' + Math.floor(Math.min(W, H) * 0.038) + 'px "Segoe UI",Tahoma,sans-serif';
+  const lines = wrapLines(g, text, W * 0.86).slice(0, 2);
+  const lh = Math.min(W, H) * 0.055, bh = lines.length * lh + 18;
+  g.fillStyle = 'rgba(0,0,0,.55)';
+  roundRect(g, W * 0.06, H - bh - 12, W * 0.88, bh, 12); g.fill();
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  lines.forEach((l, i) => g.fillText(l, W/2, H - bh - 12 + 9 + lh/2 + i * lh));
+}
+function drawTitle(g, W, H, p, st, title){
+  const k = Math.min(1, p * 2.5), scale = 0.7 + 0.3 * k;
+  g.save();
+  g.translate(W/2, H * 0.42); g.scale(scale, scale); g.translate(-W/2, -H * 0.42);
+  g.font = Math.floor(Math.min(W, H) * 0.15) + 'px "Segoe UI",Tahoma,sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
+  const lines = wrapLines(g, title, W * 0.85).slice(0, 3);
+  lines.forEach((l, i) => g.fillText(l, W/2, H * 0.42 + (i - (lines.length - 1) / 2) * Math.min(W, H) * 0.2));
+  g.restore();
+  g.font = Math.floor(Math.min(W, H) * 0.2) + 'px "Segoe UI Emoji","Apple Color Emoji",sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(st.emoji, W/2, H * 0.16);
+}
+function drawImage(g, W, H, p, st, text){
+  const s = 1 + p * 0.15;
+  g.font = Math.floor(Math.min(W, H) * 0.26 * s) + 'px "Segoe UI Emoji","Apple Color Emoji",sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(st.emoji, W/2, H * 0.4);
+  g.font = '600 ' + Math.floor(Math.min(W, H) * 0.045) + 'px "Segoe UI",Tahoma,sans-serif';
+  g.fillStyle = 'rgba(255,255,255,.92)';
+  wrapLines(g, text, W * 0.8).slice(0, 2).forEach((l, i) => g.fillText(l, W/2, H * 0.7 + i * 34));
+}
+function drawVideo(g, W, H, t){
+  g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2;
+  for(let r = 0; r < 4; r++){
+    g.beginPath();
+    for(let x = 0; x <= W; x += 8){
+      const y = H * (0.28 + r * 0.13) + Math.sin(x * 0.01 + t * 2 + r) * 18;
+      if(x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+  const s = 1 + Math.sin(t * 3) * 0.08;
+  g.fillStyle = 'rgba(245,185,66,.95)';
+  g.beginPath();
+  g.moveTo(W/2 - 26*s, H/2 - 34*s); g.lineTo(W/2 - 26*s, H/2 + 34*s); g.lineTo(W/2 + 34*s, H/2);
+  g.closePath(); g.fill();
+}
+function drawCube(g, cx, cy, size, t){
+  const verts = [];
+  for(let i = 0; i < 8; i++) verts.push([(i & 1 ? 1 : -1), (i & 2 ? 1 : -1), (i & 4 ? 1 : -1)]);
+  const ay = t * 0.9, ax = t * 0.4;
+  const pts = verts.map(v => {
+    const x = v[0], y = v[1], z = v[2];
+    const x1 = x * Math.cos(ay) - z * Math.sin(ay);
+    const z1 = x * Math.sin(ay) + z * Math.cos(ay);
+    const y1 = y * Math.cos(ax) - z1 * Math.sin(ax);
+    const z2 = y * Math.sin(ax) + z1 * Math.cos(ax);
+    const s = size / (3 + z2 * 0.7);
+    return [cx + x1 * s, cy + y1 * s];
+  });
+  const edges = [[0,1],[1,3],[3,2],[2,0],[4,5],[5,7],[7,6],[6,4],[0,4],[1,5],[2,6],[3,7]];
+  g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 2;
+  edges.forEach(e => { g.beginPath(); g.moveTo(pts[e[0]][0], pts[e[0]][1]); g.lineTo(pts[e[1]][0], pts[e[1]][1]); g.stroke(); });
+}
+function drawBrush(g, W, H, t, st){
+  const cx = W/2, cy = H/2;
+  for(let i = 0; i < 70; i++){
+    const seed = i * 137.5;
+    const ph = (t * 0.25 + i * 0.013) % 1;
+    const ang = seed + t * 0.5;
+    const r = ph * Math.min(W, H) * 0.42;
+    g.fillStyle = i % 2 ? st.c1 : st.c2;
+    g.globalAlpha = (1 - ph) * 0.9;
+    g.beginPath(); g.arc(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r * 0.7, 2 + ph * 5, 0, Math.PI * 2); g.fill();
+  }
+  g.globalAlpha = 1;
+}
+function drawGlobe(g, cx, cy, R, t){
+  g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1.5;
+  g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
+  for(let i = 0; i < 6; i++){
+    const rx = Math.abs(Math.cos(t * 0.6 + i * Math.PI / 6)) * R;
+    g.beginPath(); g.ellipse(cx, cy, Math.max(rx, 0.5), R, 0, 0, Math.PI * 2); g.stroke();
+  }
+  for(let i = -2; i <= 2; i++){
+    const y = cy + i * R / 3;
+    const w = Math.sqrt(Math.max(0, R * R - (i * R / 3) * (i * R / 3)));
+    g.beginPath(); g.moveTo(cx - w, y); g.lineTo(cx + w, y); g.stroke();
+  }
+  const lon = t * 0.8;
+  g.fillStyle = '#f5b942';
+  g.beginPath(); g.arc(cx + Math.cos(lon) * R * 0.8, cy + Math.sin(lon) * R * 0.4, 6, 0, Math.PI * 2); g.fill();
+}
+function drawTimeline(g, W, H, p){
+  const y = H * 0.5, x0 = W * 0.12, x1 = W * 0.88;
+  g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + (x1 - x0) * p, y); g.stroke();
+  const n = 7;
+  for(let i = 0; i < n; i++){
+    const x = x0 + (x1 - x0) * i / (n - 1);
+    const on = p >= i / (n - 1);
+    g.fillStyle = on ? '#f5b942' : 'rgba(255,255,255,.25)';
+    g.beginPath(); g.arc(x, y, on ? 9 : 6, 0, Math.PI * 2); g.fill();
+  }
+}
+function drawSplit(g, W, H, p, st){
+  const k = Math.min(1, p * 2.2), hw = W/2 * k;
+  const g1 = g.createLinearGradient(0, 0, W/2, H); g1.addColorStop(0, st.c1); g1.addColorStop(1, st.c2);
+  const g2 = g.createLinearGradient(W/2, 0, W, H); g2.addColorStop(0, st.c2); g2.addColorStop(1, st.c1);
+  g.fillStyle = g1; g.fillRect(W/2 - hw, 0, hw, H);
+  g.fillStyle = g2; g.fillRect(W/2, 0, hw, H);
+  g.fillStyle = 'rgba(245,185,66,.9)'; g.fillRect(W/2 - 2, 0, 4, H);
+}
+function drawQuote(g, W, H, p, text){
+  const shown = String(text || '').slice(0, Math.floor(p * String(text || '').length * 1.4));
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#f5b942';
+  g.font = Math.floor(Math.min(W, H) * 0.22) + 'px "Segoe UI",serif';
+  g.fillText('❝', W/2, H * 0.22);
+  g.font = Math.floor(Math.min(W, H) * 0.065) + 'px "Segoe UI",Tahoma,sans-serif';
+  g.fillStyle = '#fff';
+  wrapLines(g, shown, W * 0.75).slice(0, 4).forEach((l, i) => g.fillText(l, W/2, H * 0.44 + i * Math.min(W, H) * 0.1));
+  g.fillStyle = 'rgba(255,255,255,.6)';
+  g.font = Math.floor(Math.min(W, H) * 0.04) + 'px "Segoe UI",Tahoma,sans-serif';
+  g.fillText('— tarik.ai', W/2, H * 0.82);
+}
+function drawKaraoke(g, text, cx, cy, maxW, fontSize, p, highlight){
+  g.font = '700 ' + fontSize + 'px "Segoe UI",Tahoma,sans-serif';
+  const words = String(text || '').split(/\s+/).filter(Boolean);
+  if(!words.length) return;
+  const spaceW = g.measureText(' ').width;
+  const lines = []; let cur = [], curW = 0;
+  for(const w of words){
+    const ww = g.measureText(w).width;
+    if(curW + ww > maxW && cur.length){ lines.push(cur); cur = [w]; curW = ww + spaceW; }
+    else { cur.push(w); curW += ww + spaceW; }
+  }
+  if(cur.length) lines.push(cur);
+  const lh = fontSize * 1.7, totalH = lines.length * lh;
+  const curIdx = Math.floor(p * words.length);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  let idx = 0;
+  lines.forEach((line, li) => {
+    const y = cy - totalH/2 + lh/2 + li * lh;
+    const lineW = line.reduce((a, w) => a + g.measureText(w).width, 0) + spaceW * (line.length - 1);
+    const lineRight = cx + lineW/2;
+    g.fillStyle = 'rgba(255,255,255,.92)';
+    g.fillText(line.join(' '), cx, y);
+    let offset = 0;
+    line.forEach(w => {
+      const ww = g.measureText(w).width;
+      const isCur = (idx === curIdx) || (highlight && highlight.length > 1 && highlight.includes(w));
+      if(isCur){
+        const wx = lineRight - offset - ww/2;
+        g.fillStyle = 'rgba(245,185,66,.9)';
+        roundRect(g, wx - ww/2 - 6, y - fontSize * 0.62, ww + 12, fontSize * 1.24, 8); g.fill();
+        g.fillStyle = '#1a1205';
+        g.fillText(w, wx, y);
+      }
+      offset += ww + spaceW;
+      idx++;
+    });
+  });
+}
+function draw(){
+  const W = cv.width, H = cv.height, g = ctx;
+  const idle = performance.now() / 1000;
+  const st = getStyle(state.project.style);
+  g.clearRect(0, 0, W, H);
+  g.direction = state.lang === 'en' ? 'ltr' : 'rtl';
+  const scenes = state.project.scenes;
+  if(!scenes.length){
+    drawBG(g, W, H, st, idle);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = Math.floor(Math.min(W, H) * 0.07) + 'px "Segoe UI",Tahoma,sans-serif';
+    g.fillStyle = 'rgba(255,255,255,.85)';
+    g.fillText('✦ tarik.ai', W/2, H * 0.45);
+    g.font = Math.floor(Math.min(W, H) * 0.04) + 'px "Segoe UI",Tahoma,sans-serif';
+    g.fillStyle = 'rgba(255,255,255,.6)';
+    g.fillText(t('emptyCanvas'), W/2, H * 0.58);
+    return;
+  }
+  const sc = scenes[state.currentScene] || scenes[0];
+  const tt = state.playing ? state.sceneTime : Math.min(0.8, (sc.duration || 5) * 0.3);
+  const p = clamp(tt / (sc.duration || 5), 0, 1);
+  const animT = state.playing ? tt : idle;
+  g.save();
+  applyTransition(g, sc.transition, tt, W, H);
+  drawBG(g, W, H, st, idle);
+  const cx = W/2;
+  const img = sc.img ? getImg(sc.img) : null;
+  if(img){
+    const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    const s = Math.max(W / iw, H / ih) * (1 + p * 0.08);
+    const dw = iw * s, dh = ih * s;
+    g.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, 0, W, H);
+    if(sc.type === 'عنوان') drawTitle(g, W, H, p, st, state.project.title || sc.text);
+    else if(sc.type === 'بطاقة اقتباس') drawQuote(g, W, H, p, sc.text);
+    else if(sc.type === 'نص') drawKaraoke(g, sc.text, cx, H * 0.42, W * 0.82, Math.floor(Math.min(W, H) * 0.06), p, sc.highlight);
+    else drawSubtitle(g, W, H, sc.text);
+  } else {
+    switch(sc.type){
+      case 'عنوان': drawTitle(g, W, H, p, st, state.project.title || sc.text); break;
+      case 'صورة': drawImage(g, W, H, p, st, sc.text); break;
+      case 'فيديو': drawVideo(g, W, H, animT); drawCaption(g, W, H, sc.text); break;
+      case 'ثلاثي الأبعاد': drawCube(g, cx, H * 0.44, Math.min(W, H) * 0.28, animT * 0.5); drawCaption(g, W, H, sc.text); break;
+      case 'فرشاة فنية': drawBrush(g, W, H, animT, st); drawCaption(g, W, H, sc.text); break;
+      case 'كرة أرضية': drawGlobe(g, cx, H * 0.42, Math.min(W, H) * 0.3, animT * 0.5); drawCaption(g, W, H, sc.text); break;
+      case 'خط زمني': drawTimeline(g, W, H, p); drawCaption(g, W, H, sc.text); break;
+      case 'شاشة مقسومة': drawSplit(g, W, H, p, st); drawCaption(g, W, H, sc.text); break;
+      case 'بطاقة اقتباس': drawQuote(g, W, H, p, sc.text); break;
+      default: drawKaraoke(g, sc.text, cx, H * 0.42, W * 0.82, Math.floor(Math.min(W, H) * 0.06), p, sc.highlight);
+    }
+    if(sc.type !== 'عنوان' && sc.type !== 'بطاقة اقتباس' && sc.type !== 'نص') drawSubtitle(g, W, H, sc.text);
+  }
+  g.restore();
+  g.fillStyle = 'rgba(0,0,0,.5)';
+  roundRect(g, W - 70, 14, 56, 30, 15); g.fill();
+  g.fillStyle = '#f5b942'; g.font = '700 15px "Segoe UI",Tahoma,sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText((state.currentScene + 1) + '/' + scenes.length, W - 42, 30);
+}
+
+/* ================= التشغيل ================= */
+let lastTs = 0;
+function totalDuration(){ return state.project.scenes.reduce((a, s) => a + (+s.duration || 0), 0); }
+function elapsedTime(){
+  let e = 0;
+  for(let i = 0; i < state.currentScene; i++) e += +(state.project.scenes[i] ? state.project.scenes[i].duration : 0);
+  return e + state.sceneTime;
+}
+function updateProgress(){
+  const total = totalDuration(), e = elapsedTime();
+  $('#progressFill').style.width = (total ? (e / total * 100) : 0) + '%';
+  $('#timeLabel').textContent = fmtTime(e) + ' / ' + fmtTime(total);
+}
+function updatePlayBtn(){ $('#btnPlay').textContent = state.playing ? '⏸' : '▶'; }
+function loop(ts){
+  requestAnimationFrame(loop);
+  const now = ts / 1000;
+  if(state.playing && lastTs){
+    state.sceneTime += (now - lastTs);
+    const scenes = state.project.scenes;
+    const sc = scenes[state.currentScene];
+    if(sc && state.sceneTime >= (sc.duration || 5)){
+      state.sceneTime = 0;
+      if(state.currentScene < scenes.length - 1) state.currentScene++;
+      else if(state.loop) state.currentScene = 0;
+      else { state.playing = false; updatePlayBtn(); }
+      renderSceneList();
+    }
+    updateProgress();
+  }
+  lastTs = now;
+  draw();
+}
+function bindTransport(){
+  $('#btnPlay').addEventListener('click', () => {
+    if(!state.project.scenes.length){ toast(t('noScenes')); return; }
+    state.playing = !state.playing; updatePlayBtn();
+  });
+  $('#btnNext').addEventListener('click', () => {
+    const n = state.project.scenes.length; if(!n) return;
+    state.currentScene = (state.currentScene + 1) % n; state.sceneTime = 0;
+    renderSceneList(); updateProgress();
+  });
+  $('#btnPrev').addEventListener('click', () => {
+    const n = state.project.scenes.length; if(!n) return;
+    state.currentScene = (state.currentScene - 1 + n) % n; state.sceneTime = 0;
+    renderSceneList(); updateProgress();
+  });
+  $('#btnLoop').addEventListener('click', () => {
+    state.loop = !state.loop;
+    $('#btnLoop').style.borderColor = state.loop ? 'var(--gold)' : '';
+    toast(state.loop ? t('loopOn') : t('loopOff'));
+  });
+  $('#btnRun').addEventListener('click', runPipeline);
+  $('#btnContinue').addEventListener('click', () => {
+    if(continueResolver){ const r = continueResolver; continueResolver = null; $('#btnContinue').classList.add('hidden'); r(); }
+  });
+}
+/* ================= محرك الصوت (Web Audio) ================= */
+const AudioEngine = {
+  ctx:null, master:null, _noise:null, _nodes:[], _timers:[], preset:null,
+  ensure(){
+    if(!this.ctx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = ($('#foleyVol').value || 50) / 100 * 0.8;
+      this.master.connect(this.ctx.destination);
+    }
+    if(this.ctx.state === 'suspended') this.ctx.resume();
+  },
+  noiseBuf(){
+    if(this._noise) return this._noise;
+    const len = this.ctx.sampleRate * 2;
+    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for(let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    this._noise = buf; return buf;
+  },
+  noiseSrc(){ const s = this.ctx.createBufferSource(); s.buffer = this.noiseBuf(); s.loop = true; return s; },
+  add(n){ this._nodes.push(n); return n; },
+  every(ms, fn){ this._timers.push(setInterval(fn, ms)); },
+  lfo(freq, depth, target){
+    const o = this.ctx.createOscillator(); o.frequency.value = freq;
+    const g = this.ctx.createGain(); g.gain.value = depth;
+    o.connect(g); g.connect(target); o.start(); this.add(o);
+  },
+  ping(freq, dur, vol){
+    const c = this.ctx, t = c.currentTime;
+    const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = freq;
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(this.master); o.start(); o.stop(t + dur + 0.05);
+  },
+  play(preset){
+    this.stop(); this.ensure(); this.preset = preset;
+    const c = this.ctx, M = this.master;
+    const mkGain = v => { const g = c.createGain(); g.gain.value = v; g.connect(M); this.add(g); return g; };
+    if(preset === 'مطر'){
+      const src = this.noiseSrc(), f = c.createBiquadFilter();
+      f.type = 'lowpass'; f.frequency.value = 900;
+      const g = mkGain(0.22); src.connect(f); f.connect(g); src.start(); this.add(src);
+      this.lfo(0.15, 0.05, g.gain);
+    } else if(preset === 'مدينة'){
+      const src = this.noiseSrc(), f = c.createBiquadFilter();
+      f.type = 'lowpass'; f.frequency.value = 320;
+      const g = mkGain(0.3); src.connect(f); f.connect(g); src.start(); this.add(src);
+      this.every(900, () => { if(Math.random() < 0.6) this.ping(500 + Math.random() * 700, 0.25, 0.08); });
+    } else if(preset === 'طبيعة'){
+      this.every(1400, () => {
+        const t = c.currentTime, f0 = 1800 + Math.random() * 1600;
+        const o = c.createOscillator(); o.type = 'sine';
+        o.frequency.setValueAtTime(f0, t);
+        o.frequency.exponentialRampToValueAtTime(f0 * 1.6, t + 0.12);
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.12, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+        o.connect(g); g.connect(M); o.start(); o.stop(t + 0.2);
+      });
+      const src = this.noiseSrc(), f = c.createBiquadFilter();
+      f.type = 'bandpass'; f.frequency.value = 600;
+      const g = mkGain(0.05); src.connect(f); f.connect(g); src.start(); this.add(src);
+    } else if(preset === 'مكتب'){
+      this.every(220, () => {
+        if(Math.random() < 0.5){
+          const src = this.noiseSrc(), f = c.createBiquadFilter();
+          f.type = 'highpass'; f.frequency.value = 2000;
+          const g = c.createGain(), t = c.currentTime;
+          g.gain.setValueAtTime(0.15, t);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+          src.connect(f); f.connect(g); g.connect(M); src.start(); src.stop(t + 0.05);
+        }
+      });
+    } else if(preset === 'بحر'){
+      const src = this.noiseSrc(), f = c.createBiquadFilter();
+      f.type = 'bandpass'; f.frequency.value = 480; f.Q.value = 0.6;
+      const g = mkGain(0.16); src.connect(f); f.connect(g); src.start(); this.add(src);
+      this.lfo(0.09, 0.1, g.gain);
+    } else if(preset === 'ليل'){
+      const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = 4200;
+      const g = c.createGain(); g.gain.value = 0.02;
+      o.connect(g); g.connect(M); o.start(); this.add(o);
+      this.lfo(28, 0.015, g.gain);
+      this.every(3000, () => this.ping(300 + Math.random() * 200, 0.6, 0.05));
+    }
+  },
+  stop(){
+    this._timers.forEach(clearInterval); this._timers = [];
+    this._nodes.forEach(n => { try{ n.stop && n.stop(); }catch(e){} try{ n.disconnect(); }catch(e){} });
+    this._nodes = []; this.preset = null;
+  }
+};
+function bindAudio(){
+  $('#btnFoley').addEventListener('click', () => {
+    if(AudioEngine.preset){ AudioEngine.stop(); $('#btnFoley').textContent = t('foleyPlay'); toast(t('foleyStopped')); }
+    else {
+      AudioEngine.play($('#foleySelect').value);
+      $('#btnFoley').textContent = t('foleyStop');
+      toast(t('foleyPlaying').replace('{f}',$('#foleySelect').selectedOptions[0].textContent));
+    }
+  });
+  $('#foleySelect').addEventListener('change', () => {
+    if(AudioEngine.preset) AudioEngine.play($('#foleySelect').value);
+  });
+  $('#foleyVol').addEventListener('input', e => {
+    if(AudioEngine.master) AudioEngine.master.gain.value = (+e.target.value) / 100 * 0.8;
+  });
+}
+
+/* ================= الصورة المصغرة ================= */
+function renderThumbnail(){
+  const tc = $('#thumbCanvas'), g = tc.getContext('2d');
+  const st = getStyle(state.project.style);
+  const W = 1280, H = 720;
+  g.direction = state.lang === 'en' ? 'ltr' : 'rtl';
+  const grad = g.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, st.c1); grad.addColorStop(1, st.c2);
+  g.fillStyle = grad; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(255,255,255,.08)';
+  [[200,150,180],[1080,600,240],[1050,120,120]].forEach(c => { g.beginPath(); g.arc(c[0], c[1], c[2], 0, Math.PI*2); g.fill(); });
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '150px "Segoe UI Emoji","Apple Color Emoji",sans-serif';
+  g.fillText(st.emoji, W/2, 170);
+  const title = state.project.title || state.project.idea || t('newVideo');
+  g.font = '900 84px "Segoe UI",Tahoma,sans-serif';
+  g.fillStyle = '#fff';
+  const lines = wrapLines(g, title, W * 0.85).slice(0, 3);
+  lines.forEach((l, i) => g.fillText(l, W/2, 360 + (i - (lines.length - 1) / 2) * 100));
+  g.fillStyle = 'rgba(0,0,0,.55)';
+  roundRect(g, W/2 - 220, H - 110, 440, 64, 32); g.fill();
+  g.fillStyle = '#f5b942'; g.font = '800 34px "Segoe UI",Tahoma,sans-serif';
+  g.fillText(t('watchNow').replace('{c}',catDisp(state.project.category)), W/2, H - 78);
+}
+
+/* ================= حزمة النشر ================= */
+function buildPublish(){
+  const p=state.project,en=state.lang==='en';
+  const title=p.title||(p.idea?titleTemplates(p.idea)[0]:t('newVideo'));
+  const keywords=[...new Set([p.idea,catDisp(p.category),...(en?['learn','guide','tips','video']:['تعلم','شرح مبسط','نصائح عملية','دليل شامل'])].filter(Boolean))];
+  let acc=0;
+  const chapters=p.scenes.map((scene,i)=>{const c=fmtTime(acc)+' '+(i===0?(en?'Introduction':'المقدمة'):String(scene.text||'').slice(0,30));acc+=(+scene.duration||0);return c;});
+  const desc=title+'\n\n'+(p.idea||'')+'\n\n'+t('inDesc')+'\n'+p.scenes.slice(0,6).map(scene=>'• '+String(scene.text||'').slice(0,60)).join('\n')+'\n\n'+(en?'⏱️ Chapters:':'⏱️ الفصول:')+'\n'+chapters.join('\n')+(p.ytRef?'\n\n'+t('refLine').replace('{u}',p.ytRef):'')+'\n\n'+t('subscribeLine');
+  $('#pubTitle').value=title;$('#pubDesc').value=desc;$('#pubKeys').value=keywords.join(', ');$('#pubChapters').value=chapters.join('\n');
+}
+
+/* ================= المشاريع ================= */
+function getProjects(){ try{ return JSON.parse(store.get('nur_projects') || '[]'); }catch(e){ return []; } }
+function saveProject(){
+  const name = state.project.title || state.project.idea || ('مشروع ' + new Date().toLocaleDateString('ar'));
+  const list = getProjects();
+  list.unshift({ id: Date.now(), name, date: new Date().toLocaleString('ar'), data: JSON.parse(JSON.stringify(state.project)) });
+  store.set('nur_projects', JSON.stringify(list.slice(0, 50)));
+  toast(t('saved').replace('{n}',name));
+  log(t('savedLog'), 'ok');
+}
+function renderProjects(){
+  const list = getProjects();
+  const box = $('#projectsBox');
+  if(!list.length){ box.innerHTML = '<p class="muted" style="text-align:center;padding:20px">'+t('noProjects')+'</p>'; return; }
+  box.innerHTML = list.map(pr =>
+    '<div class="proj-item" data-id="'+pr.id+'">' +
+      '<div class="pi-info"><b>'+esc(pr.name)+'</b><small>'+esc(pr.date)+' • '+(pr.data.scenes ? pr.data.scenes.length : 0)+(state.lang==='en'?' scenes':' مشهدًا')+'</small></div>' +
+      '<button class="btn sm primary" data-act="load">'+t('load')+'</button>' +
+      '<button class="btn sm" data-act="del">'+t('del')+'</button>' +
+    '</div>').join('');
+  box.querySelectorAll('.proj-item').forEach(item => {
+    const id = +item.dataset.id;
+    item.querySelector('[data-act="load"]').addEventListener('click', () => {
+      const pr = getProjects().find(x => x.id === id);
+      if(pr){
+        state.project = Object.assign({}, state.project, pr.data);
+        state.currentScene = 0; state.sceneTime = 0;
+        syncSetupUI(); resizeCanvas(); renderSceneList(); updateStats(); autosave();
+        closeModal('#modalProjects');
+        toast(t('loaded'));
+      }
+    });
+    item.querySelector('[data-act="del"]').addEventListener('click', () => {
+      store.set('nur_projects', JSON.stringify(getProjects().filter(x => x.id !== id)));
+      renderProjects();
+    });
+  });
+}
+
+/* ================= المفاتيح ================= */
+function loadKeys(){
+  try{
+    const k = JSON.parse(store.get('nur_keys') || 'null');
+    if(k) state.keys = k;
+  }catch(e){}
+  for(let i = 0; i < 4; i++) $('#gk' + i).value = state.keys.gemini[i] || '';
+  $('#keyGroq').value = state.keys.groq || '';
+  $('#keyHf').value = state.keys.hf || '';
+  $('#keyPix').value = state.keys.pixabay || '';
+  $('#keyOr').value = state.keys.openrouter || '';
+  $('#keyPollinations').value = state.keys.pollinations || '';
+  updateKeyStatus();
+}
+function updateKeyStatus(){
+  for(let i = 0; i < 4; i++) $('#gd' + i).classList.toggle('on', !!state.keys.gemini[i]);
+  $('#gdGroq').classList.toggle('on', !!state.keys.groq);
+  $('#gdHf').classList.toggle('on', !!state.keys.hf);
+  $('#gdPix').classList.toggle('on', !!state.keys.pixabay);
+  $('#gdOr').classList.toggle('on', !!state.keys.openrouter);
+  $('#gdPollinations').classList.toggle('on', !!state.keys.pollinations);
+  const n = state.keys.gemini.filter(Boolean).length;
+  $('#keyStatus').textContent = n
+    ? t('keyActive').replace('{n}',state.keyIndex + 1).replace('{m}',n) : t('keyNone');
+}
+function bindKeys(){
+  $('#btnSaveKeys').addEventListener('click', () => {
+    state.keys.gemini = [0,1,2,3].map(i => $('#gk' + i).value.trim());
+    state.keys.groq = $('#keyGroq').value.trim();
+    state.keys.hf = $('#keyHf').value.trim();
+    state.keys.pixabay = $('#keyPix').value.trim();
+    state.keys.openrouter = $('#keyOr').value.trim();
+    state.keys.pollinations = $('#keyPollinations').value.trim();
+    const saved = store.set('nur_keys', JSON.stringify(state.keys));
+    updateKeyStatus();
+    toast(saved ? t('keysSaved') : t('keyStorageWarn'));
+    if(saved && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+  });
+}
+
+/* ================= التصدير والاستيراد ================= */
+function buildSRT(){
+  let acc = 0, out = '';
+  state.project.scenes.forEach((s, i) => {
+    out += (i + 1) + '\n' + fmtSRT(acc) + ' --> ' + fmtSRT(acc + (+s.duration || 0)) + '\n' + (s.text || '') + '\n\n';
+    acc += (+s.duration || 0);
+  });
+  return out;
+}
+function bindIO(){
+  $('#btnSrt').addEventListener('click', () => {
+    if(!state.project.scenes.length){ toast('لا توجد مشاهد للتصدير'); return; }
+    download((state.project.title || 'video') + '.srt', buildSRT());
+    toast(t('srtDone'));
+  });
+  $('#btnExport').addEventListener('click', () => {
+    download('tarik-project.json', JSON.stringify({ app:'tarik.ai', version:1, project: state.project }, null, 2), 'application/json');
+    toast(t('jsonDone'));
+  });
+  $('#fileImport').addEventListener('change', e => {
+    const f = e.target.files[0]; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{
+        const data = JSON.parse(rd.result);
+        const pr = data.project || data;
+        if(!pr || !Array.isArray(pr.scenes)) throw new Error('bad');
+        state.project = Object.assign({}, state.project, pr);
+        state.currentScene = 0; state.sceneTime = 0;
+        syncSetupUI(); resizeCanvas(); renderSceneList(); updateStats(); autosave();
+        toast(t('imported'));
+      }catch(err){ toast(t('importFail')); }
+    };
+    rd.readAsText(f);
+    e.target.value = '';
+  });
+}
+
+/* ================= مكتبة الأنماط ================= */
+function buildStyles(filter){
+  const q=(filter||'').trim().toLowerCase(), en=state.lang==='en';
+  $('#stylesBox').innerHTML=STYLE_CATS.map((c,ci)=>{
+    const items=c.styles.map((s,si)=>({s,disp:en?STYLE_CATS_EN[ci].styles[si]:s[0]})).filter(x=>!q||(x.disp+' '+c.name+' '+STYLE_CATS_EN[ci].name).toLowerCase().includes(q));
+    if(!items.length) return '';
+    return '<div class="style-cat"><h4>'+esc(en?STYLE_CATS_EN[ci].name:c.name)+'</h4><div class="styles-grid">'+items.map(({s,disp})=>'<button class="style-chip" data-style="'+esc(s[0])+'"><span class="sw" style="background:linear-gradient(135deg,'+s[1]+','+s[2]+')"></span><span>'+s[3]+' '+esc(disp)+'</span></button>').join('')+'</div></div>';
+  }).join('')||'<p class="muted" style="text-align:center">'+t('noResults')+'</p>';
+  $('#stylesBox').querySelectorAll('.style-chip').forEach(b=>b.addEventListener('click',()=>{state.project.style=b.dataset.style;syncSetupUI();autosave();closeModal('#modalStyles');toast(t('styleApplied').replace('{s}',getStyle(b.dataset.style).disp));}));
+}
+/* ================= النوافذ المنبثقة ================= */
+function openModal(sel){ $(sel).classList.remove('hidden'); }
+function closeModal(sel){ $(sel).classList.add('hidden'); }
+function bindModals(){
+  $('#btnKeys').addEventListener('click', () => openModal('#modalKeys'));
+  $('#btnStyles').addEventListener('click', () => { buildStyles(''); $('#styleSearch').value = ''; openModal('#modalStyles'); });
+  $('#btnProjects').addEventListener('click', () => { renderProjects(); openModal('#modalProjects'); });
+  $('#btnSave').addEventListener('click', saveProject);
+  $('#styleSearch').addEventListener('input', e => buildStyles(e.target.value));
+  document.addEventListener('click', e => {
+    if(e.target.classList && e.target.classList.contains('modal')) e.target.classList.add('hidden');
+    const c = e.target.closest('[data-close]');
+    if(c) c.closest('.modal').classList.add('hidden');
+  });
+  $$('[data-copy]').forEach(b => b.addEventListener('click', () => {
+    const el = document.getElementById(b.dataset.copy);
+    if(el) copyText(el.value);
+  }));
+  $('#btnThumb').addEventListener('click', () => {
+    $('#thumbCanvas').toBlob(b => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = 'thumbnail.png';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      toast(t('thumbDone'));
+    });
+  });
+}
+
+/* ================= تثبيت التطبيق (PWA) ================= */
+let deferredPrompt = null;
+function bindPWA(){
+  if('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:'){
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker unavailable:', err));
+  }
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+  window.addEventListener('appinstalled',()=>{deferredPrompt=null;toast(state.lang==='en'?'App installed ✓':'تم تثبيت التطبيق ✓');});
+  $('#btnInstall').addEventListener('click', async () => {
+    if(deferredPrompt){
+      const prompt=deferredPrompt; deferredPrompt=null;
+      try{ await prompt.prompt(); await prompt.userChoice; }catch(e){openModal('#modalInstall');}
+    } else openModal('#modalInstall');
+  });
+}
+
+/* ================= توليد الصور (Pollinations) ================= */
+const imgCache = new Map();
+function getImg(src){
+  let e = imgCache.get(src);
+  if(!e){
+    const im = new Image();
+    im.src = src;
+    e = { img: im, loaded: false };
+    im.onload = () => { e.loaded = true; };
+    imgCache.set(src, e);
+  }
+  return e.loaded ? e.img : null;
+}
+async function generateSceneImage(i){
+  const sc = state.project.scenes[i];
+  if(!sc) return false;
+  const st = getStyle(state.project.style);
+  const clean = String(sc.text || '').replace(/^(المذيع الأول|المذيع الثاني|Host 1|Host 2):\s*/, '').slice(0, 140);
+  const prompt = encodeURIComponent('cinematic video scene, ' + st.disp + ' style, ' + catDisp(state.project.category) + ', ' + clean);
+  const url = 'https://gen.pollinations.ai/image/' + prompt + '?width=1024&height=576&seed=' + Math.floor(Math.random() * 999999);
+  const key = state.keys.pollinations;
+  if(!key) throw new Error(state.lang==='en' ? 'Add a Pollinations API key in API Keys first.' : 'أضف مفتاح Pollinations في مركز المفاتيح أولًا.');
+  const response = await fetch(url, {headers:{Authorization:'Bearer '+key}});
+  if(!response.ok) throw new Error('Pollinations HTTP '+response.status);
+  const blob = await response.blob();
+  if(!blob.type.startsWith('image/')) throw new Error('Invalid image response');
+  const img = new Image();
+  const objUrl = URL.createObjectURL(blob);
+  try { await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = objUrl; }); } finally { URL.revokeObjectURL(objUrl); }
+  try{
+    const c = document.createElement('canvas');
+    c.width = 854; c.height = 480;
+    const g = c.getContext('2d');
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const s = Math.max(854 / iw, 480 / ih);
+    const dw = iw * s, dh = ih * s;
+    g.drawImage(img, (854 - dw) / 2, (480 - dh) / 2, dw, dh);
+    sc.img = c.toDataURL('image/jpeg', 0.82);
+  }catch(e){ throw new Error('Unable to save generated image'); }
+  imgCache.set(sc.img, { img, loaded: true });
+  autosave();
+  return true;
+}
+async function generateAllImages(){
+  const scenes = state.project.scenes;
+  if(!scenes.length){ toast(t('noScenes')); return; }
+  if(!state.keys.pollinations){ toast(state.lang==='en' ? 'Add a Pollinations API key in API Keys first.' : 'أضف مفتاح Pollinations في مركز المفاتيح أولًا.'); openModal('#modalKeys'); return; }
+  const btn = $('#btnGenImages');
+  btn.disabled = true;
+  let ok = 0;
+  for(let i = 0; i < scenes.length; i++){
+    btn.textContent = '⏳ ' + (i + 1) + '/' + scenes.length;
+    try{ if(await generateSceneImage(i)) ok++; }
+    catch(e){ log(t('imgFail') + ': ' + (e.message||''), 'err'); if(ok===0){toast(e.message||t('imgFail')); break;} }
+    renderSceneList();
+  }
+  btn.disabled = false;
+  btn.textContent = t('genImages');
+  log(t('imgDone').replace('{n}', ok), 'ok');
+  if(ok) toast(t('imgDone').replace('{n}', ok));
+}
+
+/* ================= تصدير الفيديو (MediaRecorder) ================= */
+let exporting = false;
+function setupExportAudio(){
+  AudioEngine.ensure();
+  if(!AudioEngine.dest){
+    AudioEngine.dest = AudioEngine.ctx.createMediaStreamDestination();
+    AudioEngine.master.connect(AudioEngine.dest);
+  }
+}
+async function exportVideo(){
+  if(exporting) return;
+  if(state.running){toast(state.lang==='en'?'Wait for production to finish before exporting.':'انتظر انتهاء الإنتاج قبل التصدير.');return;}
+  const scenes = state.project.scenes;
+  if(!scenes.length){ toast(t('noScenes')); return; }
+  if(typeof MediaRecorder === 'undefined' || !cv.captureStream){ toast(t('exportFail')); return; }
+  exporting = true;
+  const btn = $('#btnExportVideo');
+  btn.disabled = true;
+  btn.classList.add('recording');
+  btn.textContent = t('recording');
+  ['btnPlay','btnPrev','btnNext','btnLoop','btnRun','btnAddScene','btnGenImages','btnProjects','fileImport'].forEach(id=>$('#'+id).disabled=true);
+  $('#sceneList').style.pointerEvents='none';
+  toast(t('exportStart'));
+  let recorder = null, stream = null, iv = null;
+  try{
+    setupExportAudio();
+    stream = cv.captureStream(30);
+    AudioEngine.dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr.clone ? tr.clone() : tr));
+    const mime = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+    const chunks = [];
+    recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 5000000 } : undefined);
+    recorder.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
+    const done = new Promise((resolve,reject) => { recorder.onstop = resolve; recorder.onerror = e => reject(e.error||new Error('Recording failed')); });
+    state.currentScene = 0; state.sceneTime = 0; state.loop = false;
+    state.playing = true; lastTs=0; updatePlayBtn(); renderSceneList();
+    recorder.start(200);
+    let lastScene = -1;
+    iv = setInterval(() => {
+      if(state.currentScene !== lastScene){
+        lastScene = state.currentScene;
+        const sc = scenes[state.currentScene];
+        if(sc) AudioEngine.play(sc.foley || 'طبيعة');
+      }
+      if(!state.playing && state.currentScene >= scenes.length - 1){
+        clearInterval(iv);
+        setTimeout(() => { try{ recorder.stop(); }catch(e){} }, 400);
+      }
+    }, 150);
+    await done;
+    AudioEngine.stop();
+    const type = recorder.mimeType || 'video/webm';
+    const ext = type.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+    const blob = new Blob(chunks, { type });
+    if(!blob.size) throw new Error('Empty video recording');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (state.project.title || 'tarik-video') + '.' + ext;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    toast(t('exportDone') + ' (' + ext.toUpperCase() + ')');
+  }catch(e){
+    console.error(e);
+    try{ if(recorder && recorder.state!=='inactive') recorder.stop(); AudioEngine.stop(); }catch(_){}
+    state.playing=false; updatePlayBtn();
+    toast(t('exportFail'));
+  } finally {
+    if(iv) clearInterval(iv);
+    if(stream) stream.getTracks().forEach(track=>track.stop());
+  }
+  exporting = false;
+  btn.disabled = false;
+  ['btnPlay','btnPrev','btnNext','btnLoop','btnRun','btnAddScene','btnGenImages','btnProjects','fileImport'].forEach(id=>$('#'+id).disabled=false);
+  $('#sceneList').style.pointerEvents='';
+  btn.classList.remove('recording');
+  btn.textContent = t('exportVideo');
+}
+
+/* ================= تبديل اللغة ================= */
+function applyLang(lang){
+  state.lang = lang;
+  store.set('nur_lang', lang);
+  document.documentElement.lang = lang === 'en' ? 'en' : 'ar';
+  document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+  document.title = lang === 'en' ? 'tarik.ai — AI Video Production Studio' : 'tarik.ai — استوديو إنتاج الفيديو بالذكاء الاصطناعي';
+  $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if(STR[k]) el.textContent = STR[k][lang]; });
+  $$('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if(STR[k]) el.placeholder = STR[k][lang]; });
+  $$('[data-i18n-title]').forEach(el => { const k = el.dataset.i18nTitle; if(STR[k]) el.title = STR[k][lang]; });
+  $('#langBtn').textContent = lang === 'en' ? '🌐 عربي' : '🌐 English';
+  buildAgents();
+  buildSetup();
+  syncSetupUI();
+  renderSceneList();
+  updateStats();
+  updateProgress();
+  updateStyleBadge();
+  updateKeyStatus();
+}
+
+/* ================= مشروع تجريبي أولي ================= */
+function seedDemo(){
+  const p = state.project;
+  p.idea = t('demoIdea');
+  p.title = t('demoTitle');
+  p.category = 'علوم وتكنولوجيا';
+  p.style = 'سايبربانك';
+  p.framework = 'steps';
+  p.durationMin = 5;
+  const lines = localScript(p.idea, 'steps', 10);
+  const per = (p.durationMin * 60) / lines.length;
+  const types = ['عنوان','نص','صورة','فيديو','ثلاثي الأبعاد','فرشاة فنية','كرة أرضية','خط زمني','شاشة مقسومة','بطاقة اقتباس'];
+  p.scenes = lines.map((line, i) => ({
+    text: p.multiVoice ? (i % 2 ? t('speaker2') : t('speaker1')) + line : line,
+    type: types[i % types.length],
+    transition: TRANSITIONS[i % TRANSITIONS.length],
+    recipe: RECIPES[i % RECIPES.length],
+    mood: MOODS[i % MOODS.length],
+    foley: FOLEY[i % FOLEY.length],
+    duration: Math.round(per),
+    highlight: ''
+  }));
+}
+
+/* ================= التهيئة ================= */
+function init(){
+  buildAgents();
+  buildSetup();
+  loadKeys();
+  const saved = store.get('nur_autosave');
+  if(saved){
+    try{ state.project = Object.assign({}, state.project, JSON.parse(saved)); }
+    catch(e){ seedDemo(); }
+  } else seedDemo();
+  syncSetupUI();
+  resizeCanvas();
+  renderSceneList();
+  updateStats();
+  updateProgress();
+  bindSetup();
+  bindSceneEditor();
+  bindTransport();
+  bindAudio();
+  bindKeys();
+  bindIO();
+  bindModals();
+  bindPWA();
+  applyLang(state.lang);
+  $('#langBtn').addEventListener('click',()=>applyLang(state.lang==='ar'?'en':'ar'));
+  $('#btnGenImages').addEventListener('click', generateAllImages);
+  $('#btnExportVideo').addEventListener('click', exportVideo);
+  log(t('initLog1'), 'ok');
+  log(t('initLog2'));
+  requestAnimationFrame(loop);
+}
+init();
+
+</script>
+
+</body>
+</html>
